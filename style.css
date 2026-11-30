@@ -190,8 +190,10 @@ img { display: block; max-width: 100%; }
     display: grid;
     grid-template-columns: 1.05fr .95fr;
     gap: 56px;
-    align-items: end;
+    align-items: center;
 }
+/* 터미널의 긴 줄(white-space: pre)이 칸을 넓히지 않도록 */
+.hero-grid > * { min-width: 0; }
 .hero-meta {
     display: flex;
     align-items: center;
@@ -319,6 +321,8 @@ img { display: block; max-width: 100%; }
     letter-spacing: -0.03em;
 }
 .statement em { font-style: normal; color: var(--signal-text); }
+.statement-hint { margin: 14px 0 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.statement-hint::before { content: '// '; color: var(--signal-text); }
 .about-text { columns: 2; column-gap: 40px; color: var(--ink-2); }
 .about-text p { margin: 0 0 16px; break-inside: avoid; }
 
@@ -495,6 +499,9 @@ img { display: block; max-width: 100%; }
 .mail-link i { font-size: .55em; transition: transform .2s; }
 .mail-link:hover { color: var(--signal-text); border-color: var(--signal); }
 .mail-link:hover i { transform: translate(6px, -6px); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.contact-actions button.btn { background: none; font-family: inherit; cursor: pointer; }
+.contact-actions .copied { border-color: var(--signal); color: var(--signal-text); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 36px; }
 .contact-links a { font-family: var(--mono); font-size: .88rem; color: var(--ink-2); }
 .contact-links a:hover { color: var(--signal-text); }
@@ -612,9 +619,10 @@ img { display: block; max-width: 100%; }
 }
 .job-description .tag {
     font-family: var(--mono);
-    font-size: .74rem;
-    line-height: 2.1;
-    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.95;
+    color: var(--ink-2);
 }
 .job-description li:hover .tag { color: var(--signal-text); }
 
@@ -712,14 +720,16 @@ img { display: block; max-width: 100%; }
     border-color: var(--signal);
     box-shadow: 0 8px 20px -12px var(--signal);
 }
-.expert img { width: 36px; height: 36px; }
+.expert img { width: 36px; height: 36px; filter: grayscale(1) contrast(1.15); opacity: .8; transition: filter .2s ease, opacity .2s ease; }
+.expert:hover img { filter: none; opacity: 1; }
 .mono-logo {
     font-weight: 800;
     font-size: 1.15rem;
     letter-spacing: -0.04em;
-    color: #c0272d;
+    color: #3d4045;
+    transition: color .2s ease;
 }
-[data-theme="dark"] .mono-logo { color: #c0272d; }
+.expert:hover .mono-logo { color: #c0272d; }
 .expert .label { font-size: .88rem; font-weight: 600; }
 
 @media (max-width: 560px) {

@@ -265,6 +265,35 @@ function initReveal() {
     targets.forEach(t => observer.observe(t));
 }
 
+/* 이메일 주소 복사 버튼 (Clipboard API가 막히면 textarea 방식으로 재시도) */
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+    }
+}
+
+function initCopyEmail() {
+    document.querySelectorAll('.copy-email').forEach(btn => {
+        const label = btn.querySelector('.copy-label');
+        btn.addEventListener('click', async () => {
+            label.textContent = (await copyText(btn.dataset.email)) ? '복사됨' : '복사 실패';
+            btn.classList.add('copied');
+            setTimeout(() => { label.textContent = '주소 복사'; btn.classList.remove('copied'); }, 1800);
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initProgress();
@@ -277,4 +306,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initAccordion();
     initNav();
     initReveal();
+    initCopyEmail();
 });
