@@ -180,6 +180,7 @@
         }
         .stack dt { font-family: var(--mono); font-size: .74rem; color: var(--muted); padding-top: 2px; }
         .stack dd { margin: 0; color: var(--ink-2); }
+        .stack .expert-row dt { color: var(--signal-text); font-weight: 600; }
 
         /* competencies */
         .competency { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); counter-reset: c; }
@@ -314,7 +315,7 @@
     <div class="summary-bar">
         <div><span class="k">total career</span><span class="v" data-career="duration">5년 8개월</span></div>
         <div><span class="k">current</span><span class="v">(주) 엠플랜잇</span></div>
-        <div><span class="k">main stack</span><span class="v">Spring Boot · Node.js</span></div>
+        <div><span class="k">main stack</span><span class="v">Spring Boot · Java</span></div>
         <div><span class="k">projects</span><span class="v"><span data-count="projects">22</span>건</span></div>
     </div>
 
@@ -323,8 +324,9 @@
         <header><span class="num">01</span><h2>기술 스택<small>skills</small></h2></header>
         <div class="body">
             <dl class="stack">
-                <div><dt>backend / language</dt><dd>Java, TypeScript, JavaScript, Spring Boot, Node.js, Express, NestJS, JPA, MyBatis, Gradle, Maven, Swagger, JUnit</dd></div>
-                <div><dt>data / analytics</dt><dd>MySQL, MariaDB, PostgreSQL, Oracle, ClickHouse, Redis, Caffeine, GA4, GTM, Search Console</dd></div>
+                <div class="expert-row"><dt>전문 분야</dt><dd><b>Spring Boot, Java, MyBatis, Gradle, MySQL</b></dd></div>
+                <div><dt>backend / language</dt><dd>TypeScript, JavaScript, Node.js, Express, NestJS, JPA, Maven, Swagger, JUnit</dd></div>
+                <div><dt>data / analytics</dt><dd>MariaDB, PostgreSQL, Oracle, ClickHouse, Redis, Caffeine, GA4, GTM, Search Console</dd></div>
                 <div><dt>ai / media</dt><dd>Gemini, Gemini Omni, OpenAI, Claude, VEO, RAG · Embeddings, Vector Search, Canvas, Sharp, FFmpeg</dd></div>
                 <div><dt>cloud / devops</dt><dd>AWS EC2, RDS, ALB, Lambda, API Gateway, S3, CloudFront, Route 53, ACM, VPC/NAT Gateway, CodeCommit, CodePipeline, CodeDeploy, GitLab CI/CD, Jenkins, Docker, PM2, Linux, Git</dd></div>
                 <div><dt>security / async</dt><dd>Spring Security, JWT, OAuth2, Cognito, SSE, Job Queue, Scheduler, CompletableFuture</dd></div>

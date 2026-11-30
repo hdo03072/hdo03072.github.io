@@ -60,7 +60,7 @@
                 </div>
                 <div class="hero-foot">
                     <span>career <b data-career="duration">5년 8개월</b></span>
-                    <span>main <b>Spring Boot · Node.js</b></span>
+                    <span>main <b>Spring Boot · Java</b></span>
                     <span>based in <b>Seoul</b></span>
                 </div>
             </div>
@@ -78,7 +78,7 @@
 <span class="ln res" style="--i:6">  <span class="c-key">"role"</span>: <span class="c-str">"Backend Engineer"</span>,</span>
 <span class="ln res" style="--i:7">  <span class="c-key">"career"</span>: { <span class="c-key">"since"</span>: <span class="c-str">"2021.03"</span>, <span class="c-key">"year"</span>: <span class="c-num" id="json-year">6</span> },</span>
 <span class="ln res" style="--i:8">  <span class="c-key">"projects"</span>: <span class="c-num" id="json-projects">22</span>,</span>
-<span class="ln res" style="--i:9">  <span class="c-key">"stack"</span>: [<span class="c-str">"Spring Boot"</span>, <span class="c-str">"Node.js"</span>, <span class="c-str">"NestJS"</span>],</span>
+<span class="ln res" style="--i:9">  <span class="c-key">"stack"</span>: [<span class="c-str">"Spring Boot"</span>, <span class="c-str">"Java"</span>],</span>
 <span class="ln res" style="--i:10">  <span class="c-key">"focus"</span>: [</span>
 <span class="ln res" style="--i:11">    <span class="c-str">"API &amp; data design"</span>,</span>
 <span class="ln res" style="--i:12">    <span class="c-str">"AWS infra &amp; CI/CD"</span>,</span>
@@ -128,14 +128,25 @@
                 <h2>기술 스택</h2>
                 <span class="route"><span class="method">GET</span>/stack</span>
             </div>
-            <dl class="stack-table reveal">
-                <div class="stack-row"><dt><span class="key">backend</span>.language</dt><dd><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>Spring Boot</span><span>Node.js</span><span>Express</span><span>NestJS</span><span>JPA</span><span>MyBatis</span><span>Gradle</span><span>Maven</span><span>Swagger</span><span>JUnit</span></dd></div>
-                <div class="stack-row"><dt><span class="key">data</span>.analytics</dt><dd><span>MySQL</span><span>MariaDB</span><span>PostgreSQL</span><span>Oracle</span><span>ClickHouse</span><span>Redis</span><span>Caffeine</span><span>GA4</span><span>GTM</span><span>Search Console</span></dd></div>
+            <div class="stack-groups reveal">
+                <div class="stack-group-head"><h3>전문 분야</h3><p>실무에서 가장 깊게 다뤄 온 기술</p></div>
+                <ul class="expert-grid">
+                    <li class="expert"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" width="34" height="34" loading="lazy"></span><span class="label">Spring Boot</span></li>
+                    <li class="expert"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="34" height="34" loading="lazy"></span><span class="label">Java</span></li>
+                    <li class="expert"><span class="logo"><span class="mono-logo" aria-hidden="true">MB</span></span><span class="label">MyBatis</span></li>
+                    <li class="expert"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/gradle/gradle-original.svg" alt="" width="34" height="34" loading="lazy"></span><span class="label">Gradle</span></li>
+                    <li class="expert"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="34" height="34" loading="lazy"></span><span class="label">MySQL</span></li>
+                </ul>
+                <div class="stack-group-head"><h3>기타</h3><p>프로젝트에서 함께 사용해 온 기술</p></div>
+                <dl class="stack-table">
+                <div class="stack-row"><dt><span class="key">backend</span>.language</dt><dd><span>TypeScript</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>NestJS</span><span>JPA</span><span>Maven</span><span>Swagger</span><span>JUnit</span></dd></div>
+                <div class="stack-row"><dt><span class="key">data</span>.analytics</dt><dd><span>MariaDB</span><span>PostgreSQL</span><span>Oracle</span><span>ClickHouse</span><span>Redis</span><span>Caffeine</span><span>GA4</span><span>GTM</span><span>Search Console</span></dd></div>
                 <div class="stack-row"><dt><span class="key">ai</span>.media</dt><dd><span>Gemini</span><span>Gemini Omni</span><span>OpenAI</span><span>Claude</span><span>VEO</span><span>RAG · Embeddings</span><span>Vector Search</span><span>Canvas</span><span>Sharp</span><span>FFmpeg</span></dd></div>
                 <div class="stack-row"><dt><span class="key">cloud</span>.devops</dt><dd><span>AWS EC2</span><span>RDS</span><span>ALB</span><span>Lambda</span><span>API Gateway</span><span>S3</span><span>CloudFront</span><span>Route 53</span><span>ACM</span><span>VPC/NAT Gateway</span><span>CodeCommit</span><span>CodePipeline</span><span>CodeDeploy</span><span>GitLab CI/CD</span><span>Jenkins</span><span>Docker</span><span>PM2</span><span>Linux</span><span>Git</span></dd></div>
                 <div class="stack-row"><dt><span class="key">security</span>.async</dt><dd><span>Spring Security</span><span>JWT</span><span>OAuth2</span><span>Cognito</span><span>SSE</span><span>Job Queue</span><span>Scheduler</span><span>CompletableFuture</span></dd></div>
                 <div class="stack-row"><dt><span class="key">observability</span></dt><dd><span>CloudWatch</span><span>Scouter APM</span><span>Sentry</span><span>Winston</span><span>Logback</span></dd></div>
-            </dl>
+                </dl>
+            </div>
         </div>
     </section>
 
