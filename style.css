@@ -532,7 +532,9 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .marquee-track, .cursor, .t-cursor, .hero-copy > *, .hero .terminal { animation: none !important; }
+    .cursor, .t-cursor, .hero-copy > *, .hero .terminal { animation: none !important; }
+    /* 기술 띠는 동작 줄이기 설정에서도 흐르되 더 천천히 */
+    .marquee-track { animation-duration: 80s; }
     .js .terminal.typing .res { transform: none; }
     .terminal .res { transition: opacity .2s ease; transition-delay: calc(var(--i) * 45ms); }
 }
