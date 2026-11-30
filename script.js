@@ -1,11 +1,35 @@
-const CAREER_START = new Date('2021-03-01');
+/*
+ * 재직 기간 (월 단위: 시작월 1일 ~ 종료월 말일). end가 null이면 재직 중(오늘까지).
+ * 겹치는 달(도로시 → 엠플랜잇 2026.03)은 한 번만 세고, 2024.07 공백은 제외된다.
+ */
+const CAREER_PERIODS = [
+    ['2021-03', '2024-06'], // (주) 삼인시스템
+    ['2024-08', '2026-03'], // (주) 도로시
+    ['2026-03', null],      // (주) 엠플랜잇
+];
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* 재직한 달을 모아(중복 제거) 개월 수를 센다. 이번 달은 오늘이 말일일 때만 꽉 찬 달로 친다. */
 function careerMonths() {
     const today = new Date();
-    let months = (today.getFullYear() - CAREER_START.getFullYear()) * 12 + (today.getMonth() - CAREER_START.getMonth());
-    if (today.getDate() < CAREER_START.getDate()) months--;
-    return months;
+    const key = (y, m) => y * 12 + m;
+    const thisMonth = key(today.getFullYear(), today.getMonth());
+    const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    const months = new Set();
+
+    CAREER_PERIODS.forEach(([start, end]) => {
+        const [sy, sm] = start.split('-').map(Number);
+        const from = key(sy, sm - 1);
+        let to = thisMonth;
+        if (end) {
+            const [ey, em] = end.split('-').map(Number);
+            to = Math.min(key(ey, em - 1), thisMonth);
+        }
+        for (let k = from; k <= to; k++) months.add(k);
+    });
+
+    if (today.getDate() < lastDay) months.delete(thisMonth);
+    return months.size;
 }
 
 function initTheme() {
@@ -39,12 +63,14 @@ function initStats() {
     const year = document.getElementById('json-year');
     if (year) year.textContent = Math.floor(months / 12) + 1;
 
-    const foot = document.getElementById('foot-career');
-    if (foot) foot.textContent = `${Math.floor(months / 12)}년 ${months % 12}개월`;
+    const careerText = `${Math.floor(months / 12)}년 ${months % 12}개월`;
+    document.querySelectorAll('[data-career="duration"]').forEach(el => { el.textContent = careerText; });
+    document.querySelectorAll('[data-career="year"]').forEach(el => { el.textContent = `${Math.floor(months / 12) + 1}년차`; });
 
-    const projects = document.querySelectorAll('.accordion-item').length;
+    const projects = document.querySelectorAll('.accordion-item, .project').length;
     const stat = document.getElementById('json-projects');
     if (stat && projects) stat.textContent = projects;
+    document.querySelectorAll('[data-count="projects"]').forEach(el => { if (projects) el.textContent = projects; });
 
     const footerYear = document.getElementById('year');
     if (footerYear) footerYear.textContent = new Date().getFullYear();
