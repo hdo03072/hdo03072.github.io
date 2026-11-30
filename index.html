@@ -162,13 +162,14 @@
             <h2 class="section-title">경력 및 주요 프로젝트</h2>
 
             <div class="experience-item">
-                <h3 class="company-name">㈜ 엠플랜잇</h3>
+                <h3 class="company-name">(주) 엠플랜잇</h3>
                 <p class="job-title">백엔드 개발자 (선임) | 2026.03 ~ 현재</p>
                 <ul class="job-description">
                     <li>[AI 서비스 아키텍처] <b>Spring Boot, Node.js, NestJS</b>를 기반으로 생성형 AI를 활용한 배너·콘텐츠·챗봇·숏폼 제작 서비스의 백엔드와 API를 설계 및 개발함.</li>
                     <li>[멀티모달 AI 자동화] <b>Gemini, OpenAI, Claude, VEO, Gemini Omni</b>를 연동하여 광고 문구·이미지·배너·콘텐츠·스토리보드·숏폼 영상을 생성하는 파이프라인을 구축하고, 아이디어와 원본 소재가 실제 마케팅 결과물로 만들어지는 제작 과정을 자동화함.</li>
                     <li>[AI 챗봇/RAG] 웹페이지와 PDF·Word 문서를 수집·분할·임베딩하여 광고주별 지식베이스를 구성하고, 근거 기반 답변을 제공하는 삽입형 AI 챗봇을 개발하여 사이트별 고객 응대 자동화 기반을 마련함.</li>
                     <li>[AI 서비스 운영 안정화] 모델별 프롬프트·토큰·비용·생성 이력을 추적하고, <b>호출 제한, 재시도, 폴백, SSE 및 비동기 작업 처리</b>를 적용하여 장시간 생성 작업의 상태를 확인하고 실패에 대응할 수 있는 운영 체계를 구축함.</li>
+                    <li>[GEO/AI 유입 분석] 생성형 AI 검색용 위키 콘텐츠의 <b>AI 초안 생성·검수·정적 사이트 배포</b> 흐름을 구축하고, <b>UTM·Referrer 기반 AI 유입 판별, GA4·GTM·Search Console 연동</b>으로 AI 유입부터 상담·구매까지의 전환 퍼널을 분석하는 백엔드를 개발함.</li>
                     <li>[데이터/보안] <b>MySQL, ClickHouse, Redis</b>를 서비스 특성에 맞게 적용하고, <b>Spring Security 및 JWT 기반 인증·인가</b>와 역할별 접근 제어를 구현함.</li>
                     <li>[AWS 인프라] 서비스 운영을 위한 <b>EC2, RDS, ALB 및 대상 그룹</b>을 구성하고, <b>Route 53</b>을 이용한 도메인 연결과 트래픽 라우팅을 설정함.</li>
                     <li>[CI/CD 자동화] Node.js 기반 서비스에 <b>AWS CodeCommit과 CodePipeline</b>을 연동하여, 저장소 푸시 시 EC2로 자동 배포되는 파이프라인을 구축함.</li>
@@ -176,6 +177,31 @@
                 </ul>
 
                 <h4 class="project-summary-title">주요 프로젝트</h4>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" data-target="mplanit-project-ai-tracker">
+                        <h3>위키(GEO) 운영 플랫폼 백엔드 개발</h3>
+                        <span class="tech-summary">기술: Spring Boot 4, Java 17, MyBatis, MySQL, Spring Security, JWT, OpenAI, GA4·GTM·Search Console API, AWS S3·CodePipeline</span>
+                        <span class="icon fas fa-chevron-down"></span>
+                    </button>
+                    <div class="accordion-content" id="mplanit-project-ai-tracker">
+                        <h4>프로젝트 기간</h4>
+                        <p>2026.11 ~ 현재</p>
+                        <h4>[1] 프로젝트 개요 및 목표</h4>
+                        <p>ChatGPT·Gemini·Perplexity 등 생성형 AI 검색이 참고할 수 있는 상품 위키(가이드) 콘텐츠를 제작·검수·배포하고, AI 서비스에서 위키를 거쳐 광고주 공식 페이지·상담·구매로 이어지는 유입과 전환을 추적·분석하는 GEO 운영 플랫폼 백엔드 개발.</p>
+                        <h4>[2] 주요 역할 및 기술 적용</h4>
+                        <ul>
+                            <li><b>AI 유입 판별 및 수집</b>: UTM 파라미터와 Referrer 호스트를 기준으로 ChatGPT, Gemini, Claude, Perplexity 등 20여 종의 AI 유입원을 분류하는 판별기를 구현하고, 위키와 광고주 사이트에 삽입하는 추적 스크립트와 GTM(Google Tag Manager) 태그·트리거 구성으로 방문·가이드 클릭·상담·구매 전환 데이터를 수집함.</li>
+                            <li><b>전환 퍼널 집계 API</b>: 가이드 방문 → 공식 페이지 도착 → 상담 → 유효 상담 → 구매 단계의 월 요약, AI 유입원별 추이·비율, 문서별 유입 흐름, 서버 요청 로그 분석 등 대시보드용 집계 API를 설계함.</li>
+                            <li><b>외부 데이터 연동</b>: Google 서비스 계정 인증으로 GA4 Data API와 Search Console API를 연동하고, 스케줄러로 일별 트래픽·검색 성과를 최근 기간 재수집 방식으로 동기화함.</li>
+                            <li><b>AI 원고 생성·검수</b>: 키워드와 상품 사실(Fact) 정보를 근거로 OpenAI JSON Schema 응답을 이용해 위키 원고 초안을 생성하고, 근거 없는 내용을 검증하는 로직과 문장 단위 AI 교정 제안 기능을 구현함.</li>
+                            <li><b>위키 정적 사이트 빌드·배포</b>: 게시 대상 원고를 분류·스냅샷으로 저장한 뒤 정적 사이트 ZIP을 생성하여 S3에 업로드하고 CodePipeline을 실행하며, 배포 성공 시에만 원고 상태와 이력을 확정해 DB와 실제 공개 사이트의 불일치를 방지함.</li>
+                            <li><b>인증 및 보안</b>: Spring Security·JWT 기반 인증과 API별 역할 권한, 네이버웍스 OAuth 로그인(State 쿠키 검증, 기존 계정 매칭), AOP 기반 개인정보 필드 암·복호화와 원고 HTML Sanitizer를 적용함.</li>
+                        </ul>
+                        <h4>[3] 결과 및 성과</h4>
+                        <p>위키 콘텐츠 제작부터 AI 검수, 정적 사이트 배포, AI 유입 및 전환 성과 분석까지를 하나의 백엔드로 연결하여, 생성형 AI 검색 노출(GEO)이 실제 상담·구매로 이어지는지를 데이터로 확인할 수 있는 운영 기반을 구축함.</p>
+                    </div>
+                </div>
 
                 <div class="accordion-item">
                     <button class="accordion-header" aria-expanded="false" data-target="mplanit-project-chatbot">
@@ -390,7 +416,7 @@
             </div>
 
             <div class="experience-item">
-                <h3 class="company-name">주식회사 도로시</h3>
+                <h3 class="company-name">(주) 도로시</h3>
                 <p class="job-title">백엔드 개발자 (프로) | 2024.08 ~ 2026.03</p>
                 <ul class="job-description">
                     <li>[비즈니스/아키텍처] 복잡한 결제/주문 등 핵심 비즈니스 로직을 <b>Spring Boot 또는 Lambda</b> 환경에서 구현하고, <b>클린 아키텍처 원칙</b>을 적용하여 <b>코드의 유지보수성</b>을 확보함.</li>
@@ -542,7 +568,7 @@
             </div>
 
             <div class="experience-item">
-                <h3 class="company-name">㈜ 삼인시스템</h3>
+                <h3 class="company-name">(주) 삼인시스템</h3>
                 <p class="job-title">백엔드 개발자 (선임) | 2021.03 ~ 2024.06</p>
                 <ul class="job-description">
                     <li>[API 신뢰성] <b>Circuit Breaker, Retry 패턴</b> 등 내결함성(Fault Tolerance) 전략을 API 통신 모듈에 적용하여, 종속 서비스 장애에도 <b>핵심 서비스의 안정적인 응답</b>을 유지함.</li>
