@@ -76,15 +76,14 @@ function initStats() {
     if (footerYear) footerYear.textContent = new Date().getFullYear();
 }
 
-/* $ curl ... 명령을 타이핑한 뒤 응답 줄을 순서대로 보여준다 */
+/* $ curl ... 명령을 타이핑한 뒤 응답 줄을 순서대로 보여준다.
+ * 타이핑은 화면 이동이 없어 '동작 줄이기' 설정에서도 유지한다 (위치 이동만 CSS에서 제거) */
 function initTerminal() {
     const term = document.querySelector('.terminal');
     const typed = term?.querySelector('.typed');
     if (!term || !typed) return;
 
     const text = typed.dataset.text || typed.textContent;
-    if (REDUCED_MOTION) { term.classList.add('done'); return; }
-
     term.classList.add('typing');
     typed.textContent = '';
     let i = 0;

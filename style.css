@@ -533,7 +533,8 @@ img { display: block; max-width: 100%; }
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .marquee-track, .cursor, .t-cursor, .hero-copy > *, .hero .terminal { animation: none !important; }
-    .js .terminal.typing .res { opacity: 1; transform: none; }
+    .js .terminal.typing .res { transform: none; }
+    .terminal .res { transition: opacity .2s ease; transition-delay: calc(var(--i) * 45ms); }
 }
 
 /* ---------- Responsive ---------- */
