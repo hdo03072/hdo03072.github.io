@@ -1,377 +1,534 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>이현승_백엔드_경력기술서</title>
+    <meta name="description" content="백엔드 개발자 이현승 경력기술서">
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="icon" type="image/png" href="./favicon.png">
     <style>
+        :root {
+            --paper: #f2f0ea;
+            --sheet: #fbfaf7;
+            --sheet-2: #f2f0ea;
+            --ink: #151514;
+            --ink-2: #3a3936;
+            --muted: #6b6963;
+            --line: rgba(21, 21, 20, 0.13);
+            --signal: #ff4f1a;
+            --signal-ink: #fff;
+            --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            --mono: 'JetBrains Mono', 'Pretendard Variable', Pretendard, ui-monospace, Consolas, monospace;
+            --gutter: 150px;
+            color-scheme: light;
+        }
+        [data-theme="dark"] {
+            --paper: #0e0e0d;
+            --sheet: #161615;
+            --sheet-2: #1d1d1b;
+            --ink: #ecebe5;
+            --ink-2: #c9c7c0;
+            --muted: #8d8b84;
+            --line: rgba(236, 235, 229, 0.12);
+            --signal: #ff6a33;
+            --signal-ink: #131312;
+            color-scheme: dark;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
         body {
-            font-size: 11pt;
-
-            position: relative;
-            padding-top: 75px;
-
-            font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
-            line-height: 1.5;
-            color: #333;
-            max-width: 850px;
-            margin: 30px auto;
-            padding-left: 15px;
-            padding-right: 15px;
-            padding-bottom: 15px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            background-color: #fff;
-        }
-        h1 {
-            position: absolute;
-            top: 35px;
-            left: 0;
-            right: 0;
-
-            text-align: center;
-            color: #1a73e8;
-            border-bottom: 3px solid #1a73e8;
-            padding-bottom: 8px;
-            margin: 0 15px 20px 15px;
-            font-size: 1.8em;
-        }
-        h2 {
-            font-size: 1.1em;
-
-            color: #333;
-            border-left: 5px solid #1a73e8;
-            padding-left: 10px;
-            margin-top: 30px; /* 마진 복원 */
-            margin-bottom: 15px; /* 마진 복원 */
-            page-break-inside: avoid;
-        }
-        h2:nth-of-type(4) {
-            page-break-before: always;
-            margin-top: 0;
-        }
-        h3 {
-            color: #1a73e8;
-            margin-top: 20px;
-            margin-bottom: 5px;
-            page-break-inside: avoid;
-            font-size: 1.05em;
-        }
-        .info-list {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 20px;
-        }
-        .info-list li {
-            padding: 5px 0;
-            margin-bottom: 5px;
-            border-bottom: 1px dashed #eee;
-        }
-        .info-list li:last-child {
-            border-bottom: none;
-        }
-        .info-list li strong {
-            display: inline;
-            font-weight: bold;
-            color: #1a73e8;
-            margin-right: 10px;
-        }
-        .project-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 10px;
-        }
-        .project-list li {
-            margin-bottom: 8px;
-            padding: 8px;
-            border: 1px solid #eee;
-            border-radius: 5px;
-            page-break-inside: avoid;
-        }
-        .project-list .project-title {
-            font-weight: bold;
-            color: #333;
-            display: block;
-            margin-bottom: 2px;
-            font-size: 0.95em;
-        }
-        .project-list .project-tech {
-            font-size: 0.85em;
-            color: #1a73e8;
-            display: block;
-            margin-bottom: 3px;
-        }
-        .project-list .project-role {
-            font-size: 0.9em;
-            line-height: 1.35;
-            display: block;
-        }
-        .core-competency ul {
-            list-style: none;
-            padding-left: 0;
-            page-break-inside: avoid;
-        }
-        .core-competency li {
-            margin-bottom: 15px; /* 항목 간격 넓힘 */
-            padding-left: 20px;
-            position: relative;
-        }
-        .core-competency li::before {
-            content: '✓';
-            color: #1a73e8;
-            font-weight: bold;
-            display: inline-block;
-            width: 1em;
-            margin-left: -1em;
-        }
-
-        /* --- 버튼 공통 스타일 (화면용) --- */
-        .download-btn, .portfolio-btn {
-            position: fixed;
-            top: 30px;
-
-            width: 180px;
             margin: 0;
-            padding: 10px;
-            background-color: #1a73e8;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font);
             font-size: 15px;
+            line-height: 1.65;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color .25s, color .25s;
+        }
+        a { color: inherit; text-decoration: none; }
+        b, strong { font-weight: 700; color: var(--ink); }
+        ::selection { background: var(--signal); color: var(--signal-ink); }
+
+        /* ---------- toolbar (screen only) ---------- */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: color-mix(in srgb, var(--paper) 88%, transparent);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+        .toolbar-inner {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-family: var(--mono);
+            font-size: .8rem;
+        }
+        .toolbar a:hover, .text-btn:hover { color: var(--signal); }
+        .toolbar .back::before { content: '← '; color: var(--signal); }
+        .toolbar-actions { display: flex; align-items: center; gap: 18px; }
+        .text-btn { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
+        .text-btn::before { content: '['; color: var(--muted); margin-right: 4px; }
+        .text-btn::after { content: ']'; color: var(--muted); margin-left: 4px; }
+        .theme-toggle .label-light { display: none; }
+        [data-theme="dark"] .theme-toggle .label-light { display: inline; }
+        [data-theme="dark"] .theme-toggle .label-dark { display: none; }
+        .print-btn {
+            font: inherit;
             font-weight: 600;
+            padding: 8px 14px;
+            border: 1.5px solid var(--signal);
+            background: var(--signal);
+            color: var(--signal-ink);
+            cursor: pointer;
+            transition: transform .15s, box-shadow .15s;
+        }
+        .print-btn:hover { transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--ink); }
 
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
-            z-index: 2000;
+        /* ---------- sheet ---------- */
+        .sheet {
+            max-width: 920px;
+            margin: 40px auto 80px;
+            padding: 64px 64px 56px;
+            background: var(--sheet);
+            border: 1px solid var(--line);
+            box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .35);
         }
 
-        .download-btn:hover, .portfolio-btn:hover {
-            background-color: rgba(26, 115, 232, 0.9);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-            transform: translateY(-1px);
+        .doc-head {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: end;
+            padding-bottom: 28px;
+            border-bottom: 2px solid var(--ink);
         }
-        .download-btn {
-            right: 50px;
+        .doc-kicker { margin: 0 0 12px; font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+        .doc-kicker .hl { color: var(--signal); }
+        .doc-head h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            line-height: 1.1;
         }
-        .portfolio-btn {
-            left: 50px;
+        .doc-head h1 .dot { color: var(--signal); }
+        .doc-role { margin: 8px 0 0; font-size: 1.05rem; color: var(--ink-2); font-weight: 600; }
+        .doc-contact {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-family: var(--mono);
+            font-size: .76rem;
+            line-height: 1.9;
+            text-align: right;
+            color: var(--ink-2);
         }
+        .doc-contact span { color: var(--muted); margin-right: 8px; }
+        .doc-contact a:hover { color: var(--signal); }
+
+        .summary-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--line);
+        }
+        .summary-bar div { padding: 16px 0; }
+        .summary-bar div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+        .summary-bar .k { display: block; font-family: var(--mono); font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+        .summary-bar .v { display: block; margin-top: 2px; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; }
+
+        /* ---------- sections ---------- */
+        .doc-section {
+            display: grid;
+            grid-template-columns: var(--gutter) 1fr;
+            gap: 28px;
+            padding: 40px 0 8px;
+        }
+        .doc-section > header { position: relative; }
+        .doc-section .num { display: block; font-family: var(--mono); font-size: .72rem; color: var(--signal); }
+        .doc-section h2 { margin: 4px 0 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
+        .doc-section h2 small { display: block; margin-top: 2px; font-family: var(--mono); font-size: .66rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+        .doc-section > .body { min-width: 0; }
+
+        /* stack */
+        .stack { margin: 0; border-top: 1.5px solid var(--ink); }
+        .stack > div {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 14px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .stack dt { font-family: var(--mono); font-size: .74rem; color: var(--muted); padding-top: 2px; }
+        .stack dd { margin: 0; color: var(--ink-2); }
+
+        /* competencies */
+        .competency { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); counter-reset: c; }
+        .competency li {
+            counter-increment: c;
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 8px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+            break-inside: avoid;
+        }
+        .competency li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); font-size: .74rem; color: var(--signal); padding-top: 3px; }
+        .competency h3 { margin: 0 0 2px; font-size: .98rem; font-weight: 700; }
+        .competency p { margin: 0; color: var(--ink-2); font-size: .93rem; }
+
+        /* career */
+        .company { border-top: 1.5px solid var(--ink); padding: 16px 0 18px; break-inside: avoid; }
+        .company + .company { border-top-width: 1px; border-top-color: var(--line); }
+        .company-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+        .company h3 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; }
+        .company h3 .role { margin-left: 10px; font-size: .88rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+        .period { font-family: var(--mono); font-size: .74rem; color: var(--muted); white-space: nowrap; }
+        .now { margin-left: 6px; padding: 0 6px; border: 1px solid var(--signal); color: var(--signal); font-size: .62rem; }
+        .bullets { margin: 0; padding: 0; list-style: none; }
+        .bullets li { position: relative; padding: 3px 0 3px 16px; color: var(--ink-2); font-size: .93rem; }
+        .bullets li::before { content: '→'; position: absolute; left: 0; font-family: var(--mono); font-size: .8em; color: var(--signal); top: 5px; }
+
+        /* projects */
+        .project-group + .project-group { margin-top: 26px; }
+        .group-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 0;
+            padding-bottom: 8px;
+            border-bottom: 1.5px solid var(--ink);
+            font-family: var(--mono);
+            font-size: .76rem;
+            font-weight: 600;
+        }
+        .group-title span { color: var(--muted); font-weight: 400; }
+        .project { padding: 14px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+        .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+        .project h4 { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; }
+        .project .tech { margin: 3px 0 6px; font-family: var(--mono); font-size: .7rem; color: var(--muted); line-height: 1.6; }
+        .project p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+
+        .doc-foot {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 48px;
+            padding-top: 16px;
+            border-top: 2px solid var(--ink);
+            font-family: var(--mono);
+            font-size: .7rem;
+            color: var(--muted);
+        }
+
+        /* ---------- responsive ---------- */
+        @media screen and (max-width: 760px) {
+            .sheet { margin: 0; padding: 36px 20px 40px; border: 0; box-shadow: none; }
+            .toolbar-inner { padding: 12px 20px; }
+            .doc-head { grid-template-columns: 1fr; }
+            .doc-contact { text-align: left; }
+            .doc-head h1 { font-size: 2.1rem; }
+            .summary-bar { grid-template-columns: repeat(2, 1fr); }
+            .summary-bar div:nth-child(3) { padding-left: 0; border-left: 0; }
+            .summary-bar div:nth-child(n+3) { border-top: 1px solid var(--line); }
+            .doc-section { grid-template-columns: 1fr; gap: 14px; }
+            .stack > div { grid-template-columns: 1fr; gap: 2px; }
+            .project-head { flex-direction: column; gap: 0; }
+        }
+
+        /* ---------- print (A4) ---------- */
+        @page { size: A4; margin: 13mm 14mm; }
         @media print {
-            .download-btn, .portfolio-btn {
-                display: none !important;
+            :root, [data-theme="dark"] {
+                --paper: #fff; --sheet: #fff; --sheet-2: #f4f4f4;
+                --ink: #111; --ink-2: #333; --muted: #666;
+                --line: #d9d9d9; --signal: #e8430f; --signal-ink: #fff;
+                color-scheme: light;
             }
-
-            body {
-                box-shadow: none;
-                margin: 0;
-                padding: 0;
-                padding: 15px;
-                padding-top: 10px;
-                font-size: 10pt;
-                line-height: 1.4; /* 인쇄 시 행간 약간 넓힘 */
-            }
-            h1 {
-                position: static;
-                margin-top: 0;
-                margin-bottom: 15px;
-                padding-top: 0;
-                font-size: 18pt;
-            }
-            h2 {
-                font-size: 12pt;
-                margin-top: 20px;
-                margin-bottom: 10px;
-            }
-            h3 {
-                font-size: 11pt;
-                margin-top: 15px;
-                margin-bottom: 5px;
-            }
-            .core-competency li {
-                margin-bottom: 10px;
-            }
-            .project-list {
-                font-size: 9.5pt;
-            }
-            .project-list li {
-                padding: 5px;
-                margin-bottom: 5px;
-            }
+            html, body { background: #fff; }
+            body { font-size: 9.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .toolbar { display: none !important; }
+            .sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
+            .doc-head h1 { font-size: 22pt; }
+            .doc-section { --gutter: 105px; gap: 18px; padding-top: 18pt; break-inside: auto; }
+            .doc-section > header { break-after: avoid; }
+            .company, .project, .competency li, .stack > div { break-inside: avoid; }
+            .group-title { break-after: avoid; }
+            .project { padding: 9px 0; }
+            .project .tech { margin: 1px 0 3px; }
+            .competency li { padding: 9px 0; }
+            .stack > div { padding: 7px 0; }
+            .company { padding: 12px 0 12px; }
+            .project-group + .project-group { margin-top: 16px; }
+            .doc-foot { margin-top: 24px; }
+            .doc-contact a { text-decoration: none; }
         }
     </style>
 </head>
 <body>
 
-<button class="download-btn" onclick="window.print()">PDF 다운로드</button>
-<button class="portfolio-btn" onclick="location.href='./index.html'">포트폴리오</button>
-
-<h1>백엔드 개발자 경력 기술서 (6년차)</h1>
-
-<h2>1. 기본 정보 및 기술 스택</h2>
-<ul class="info-list">
-    <li><strong>성명</strong> 이현승</li>
-    <li><strong>총 경력</strong> 약 5년 7개월 (6년차)</li>
-    <li><strong>주요 언어 & 프레임워크</strong> <b>Java (Spring Boot)</b>, Node.js, NestJS, JavaScript, TypeScript, JPA, MyBatis</li>
-    <li><strong>AI & 미디어</strong> Gemini, Gemini Omni, OpenAI, Claude, VEO, RAG, Canvas, Sharp, FFmpeg</li>
-    <li><strong>데이터베이스</strong> MySQL, MariaDB, PostgreSQL, Oracle, <b>ClickHouse, Redis</b></li>
-    <li><strong>클라우드 & 인프라</strong> <b>AWS (EC2, RDS, ALB, Lambda, API Gateway, S3, CloudFront, Route 53, ACM)</b>, Docker, VPC/NAT Gateway</li>
-    <li><strong>CI/CD</strong> AWS CodeCommit·CodePipeline·CodeDeploy, GitLab CI/CD, Jenkins</li>
-</ul>
-
-<h2 class="core-competency">2. 핵심 역량 요약 (Core Competencies)</h2>
-<ul>
-    <li><strong>생성형 AI 서비스 제품화:</strong> Gemini, Gemini Omni, OpenAI, Claude, VEO를 연동해 광고 문구·이미지·배너·콘텐츠·스토리보드·숏폼 영상 생성 파이프라인을 구축. 모델 호출 제한, 재시도, 폴백, SSE 및 비동기 작업 처리로 생성 작업을 안정적으로 운영.</li>
-    <li><strong>AI 플랫폼 및 RAG:</strong> 여러 AI 제품의 계정·조직·권한·모델 사용량·비용을 통합 관리하는 플랫폼 구축. 웹페이지와 PDF·Word 문서를 수집·임베딩해 광고주별 근거 기반 답변을 제공하는 삽입형 AI 챗봇 개발.</li>
-    <li><strong>시스템 아키텍처 및 확장성:</strong> AWS 서버리스(Lambda/API Gateway) 기반의 고가용성 시스템 설계 및 운영 경험. Circuit Breaker, Retry 패턴 등 내결함성 전략을 적용하여 시스템 안정성 및 회복탄력성(Resilience) 확보.</li>
-    <li><strong>보안 및 인증/인가:</strong> Spring Security와 JWT를 활용한 인증 시스템 구축 및 AWS Cognito 연동 경험. IP 기반의 망 분리 이중 로그인부터 4단계(User, Manager, Admin, Analyst) 권한 체계까지 복잡한 접근 제어 로직 구현.</li>
-    <li><strong>데이터 처리 및 성능 최적화:</strong> SQL 튜닝, 인덱싱 전략, Redis 캐싱 도입을 통해 복잡한 통계 쿼리 조회 속도를 <strong>최대 90% 이상 단축</strong> (평균 응답 시간 50ms 이내 달성). JPA와 MyBatis 혼용 전략으로 데이터 접근 유연성 확보.</li>
-    <li><strong>DevOps 및 클라우드 자동화:</strong> CodeCommit 푸시를 기준으로 CodePipeline·CodeDeploy를 통한 EC2 자동 배포 환경 구축. AWS SDK로 S3·CloudFront·ACM·Route 53을 연동해 랜딩페이지 배포, CDN, SSL 인증서 및 DNS 설정 자동화.</li>
-    <li><strong>네트워킹 및 외부 통합:</strong> VPC/NAT Gateway를 통한 <strong>내부망 DB/NAS(SFTP)</strong> 접근 경로 확보. Youtube Live API, 결제 모듈(Toss Pay), SMS/Mail(SES) 등 다채널 외부 서비스 통합 연동 경험.</li>
-</ul>
-
-<h2>3. 경력 사항 (Professional Experience)</h2>
-<div>
-    <h3>(주) 엠플랜잇 (2026.03 ~ 현재)</h3>
-    <p>백엔드 개발자 (선임)</p>
-    <ul>
-        <li>Spring Boot, Node.js, NestJS 기반으로 배너·콘텐츠·챗봇·숏폼 등 생성형 AI 서비스의 백엔드 및 통합 운영 플랫폼을 설계·개발.</li>
-        <li>생성형 AI 검색(GEO)용 위키 콘텐츠의 AI 생성·검수·배포와 AI 유입·전환 퍼널 분석(GA4·GTM·Search Console 연동) 백엔드를 개발.</li>
-        <li>MySQL·ClickHouse·Redis 기반 데이터 처리, Spring Security·JWT 권한 체계, 모델별 토큰·비용·생성 이력 추적 및 AI 작업 안정화 구조를 구현.</li>
-        <li>EC2·RDS·ALB·Route 53 인프라와 CodeCommit·CodePipeline·CodeDeploy 배포 자동화, S3·CloudFront·ACM 기반 랜딩페이지 배포 자동화 환경을 구축.</li>
-    </ul>
-</div>
-<div>
-    <h3>(주) 도로시 (2024.08 ~ 2026.03)</h3>
-    <p>백엔드 개발자 (프로)</p>
-    <ul>
-        <li>Node.js 및 Spring Boot 기반의 신규 서비스 백엔드 개발 주도. AWS 서버리스 아키텍처 및 클린 아키텍처 원칙 적용.</li>
-        <li>Redis 캐싱 전략 및 SQL 튜닝을 통해 응답 속도 <strong>90% 이상 단축</strong>. Cognito를 통한 토큰 기반 인증 계층 강화.</li>
-    </ul>
-</div>
-<div>
-    <h3>(주) 삼인시스템 (2021.03 ~ 2024.06)</h3>
-    <p>백엔드 개발자 (선임)</p>
-    <ul>
-        <li>Spring Boot 기반 엔터프라이즈 시스템(MES, 예약 플랫폼 등) 개발 및 유지보수. Circuit Breaker 등 <strong>내결함성 전략</strong> 도입.</li>
-        <li>JPA/쿼리 최적화로 DB 부하 <strong>30% 감소</strong>. GitLab Runner와 AWS Lambda 연동 CI/CD로 <strong>배포 시간 50% 단축</strong>.</li>
-    </ul>
+<div class="toolbar">
+    <div class="toolbar-inner">
+        <a href="./index.html" class="back">portfolio</a>
+        <div class="toolbar-actions">
+            <button type="button" class="text-btn theme-toggle" aria-label="라이트/다크 테마 전환"><span class="label-dark">dark</span><span class="label-light">light</span></button>
+            <button type="button" class="print-btn" onclick="window.print()">PDF 저장 ↓</button>
+        </div>
+    </div>
 </div>
 
-<h2>4. 주요 프로젝트 및 성과 (Project Highlights)</h2>
-<ul class="project-list">
-    <li>
-        <span class="project-title">[(주)엠플랜잇] 위키(GEO) 운영 플랫폼 백엔드 개발 (2026.11 ~ 현재)</span>
-        <span class="project-tech">기술 스택: Spring Boot 4, Java 17, MyBatis, MySQL, Spring Security, JWT, OpenAI, GA4·GTM·Search Console API, AWS S3·CodePipeline</span>
-        <span class="project-role">UTM·Referrer 기반으로 20여 종의 AI 유입원을 판별하고 추적 스크립트와 GTM 태그로 방문·클릭·상담·구매 전환을 수집해 퍼널·유입원별 추이 집계 API를 개발. GA4·Search Console 데이터 스케줄 동기화, OpenAI 기반 근거 검증형 원고 초안 생성·AI 교정, S3·CodePipeline을 이용한 위키 정적 사이트 빌드·배포를 구현.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] AI Lab 통합 플랫폼 백엔드 개발 (2026.05 ~ 2026.09)</span>
-        <span class="project-tech">기술 스택: Spring Boot, Java, MyBatis, MySQL, ClickHouse, Caffeine, JWT, AWS S3</span>
-        <span class="project-role">Banner Fit·Lite, Reels Studio, AI 챗봇을 공통 계정·조직·권한 체계로 통합. 모델별 프롬프트·토큰·비용과 사용자 활동을 관리하고, ClickHouse 기반으로 유입·매출·상품·검색·장바구니 이탈·페이지 행동 분석 API를 개발. 캐시와 병렬 쿼리 처리로 대용량 리포트 조회 구조를 최적화.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] 웹사이트 삽입형 AI 챗봇 및 위젯 개발 (2026.08)</span>
-        <span class="project-tech">기술 스택: NestJS, TypeScript, Gemini, TypeORM, MySQL, RAG, SSE</span>
-        <span class="project-role">웹페이지와 PDF·Word 문서를 수집·파싱·청크화·임베딩해 광고주별 지식베이스를 구축. 허용 도메인 검증, 대화 이력, 사이트별 테마와 iframe 위젯을 구현하여 다양한 고객 사이트에 재사용 가능한 근거 기반 상담 구조를 완성.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] Reels Studio - AI 숏폼 영상 자동 생성 플랫폼 (2026.07 ~ 2026.08)</span>
-        <span class="project-tech">기술 스택: Node.js, Express, TypeScript, Gemini Image, OpenAI, VEO, Gemini Omni, FFmpeg, MySQL, AWS S3</span>
-        <span class="project-role">아이디어 입력부터 스토리보드·키프레임 생성, 장면 승인, VEO·Gemini Omni 영상 렌더링 및 FFmpeg 최종 합성까지의 파이프라인을 구현. 비동기 작업 상태, 재시도, 생성 이력·비용과 S3 결과물을 관리할 수 있는 운영 구조를 구축.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] Banner Fit Lite - AI 간편 광고 소재 생성 플랫폼 (2026.07 ~ 2026.08)</span>
-        <span class="project-tech">기술 스택: Node.js, Express, Gemini, OpenAI, Kling AI, Gemini Omni, Sharp, FFmpeg, MySQL, AWS S3</span>
-        <span class="project-role">광고 문구·이미지·영상 소재 생성 API와 매체 규격별 리사이즈·영상 후처리를 구현. 생성 요청·결과·비용 이력을 MySQL에 저장하고, S3 결과물 관리와 CodePipeline·CodeDeploy 기반 EC2 자동 배포를 구성.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] Banner Fit Edit - AI 광고 배너 생성·편집 플랫폼 (2026.06 ~ 2026.07)</span>
-        <span class="project-tech">기술 스택: Node.js, Express, Gemini, OpenAI, Canvas, Sharp, Fabric.js, ag-psd, MySQL, AWS S3</span>
-        <span class="project-role">AI 광고 문구·배경 생성, 한글 줄바꿈·텍스트 효과·로고·그라데이션을 반영하는 이미지 합성 엔진과 SSE 실시간 생성 결과를 구현. 매체별 규격 변환과 레이어 기반 PSD 내보내기로 생성부터 후속 편집까지 연결.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] 쏙쏙컴퍼니 상품 비교·상담 플랫폼 (2026.05)</span>
-        <span class="project-tech">기술 스택: Spring Boot, Java, MyBatis, MySQL, Spring Security, JWT</span>
-        <span class="project-role">상품·카테고리·옵션·부가서비스·제휴카드·FAQ·상담 신청 API와 관리자 권한 체계를 개발. 방문·전환 추적, 상담 처리, 운영 로그와 통계·상담 데이터 Excel 다운로드 기능을 구현.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] 광고주 랜딩페이지 자동 배포 플랫폼 (2026.04 ~ 2026.05)</span>
-        <span class="project-tech">기술 스택: Spring Boot, Java, MyBatis, MySQL, AWS S3·CloudFront·Route 53·ACM</span>
-        <span class="project-role">광고주 등록 시 S3 업로드, CloudFront Distribution·OAC 생성, ACM 인증서 발급·DNS 검증, Route 53 Alias 연결과 캐시 무효화가 이어지는 배포 파이프라인을 AWS SDK로 자동화.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] Content Engine - AI 콘텐츠 자동화 플랫폼 (2026.04)</span>
-        <span class="project-tech">기술 스택: Next.js, TypeScript, Anthropic Claude, OpenAI, Zustand, n8n</span>
-        <span class="project-role">여행·마케팅 콘텐츠의 입력, AI 생성, 품질 검수, Markdown·HTML 변환, 미리보기와 등록 과정을 단계화. 서버 프록시로 AI 키를 보호하고 지역·서비스 API와 n8n 웹훅을 연결해 콘텐츠 등록 흐름을 자동화.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)엠플랜잇] DDDA 여행 콘텐츠·커뮤니티 플랫폼 백엔드 (2026.03 ~ 2026.04)</span>
-        <span class="project-tech">기술 스택: Spring Boot, Java, MyBatis, MySQL, Redis, Spring Security, OAuth2, AWS S3</span>
-        <span class="project-role">공통 도메인을 중심으로 사용자 API·관리자·크리에이터 애플리케이션을 분리한 멀티 모듈 구조를 설계. MyBatis 기반 콘텐츠·도시·커뮤니티·광고·SEO API와 OAuth2 로그인, 권한 분리, S3 파일 및 Redis 연동을 구현.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)도로시] 가나안 - 메일 OCR 및 입찰 데이터 통합 시스템</span>
-        <span class="project-tech">기술 스택: Node.js, Javascript, Spring Boot, Java, Mybatis, PostgreSQL</span>
-        <span class="project-role"><strong>Node.js/IMAP</strong> 기반의 <strong>비정형 입찰 데이터 수집·표준화</strong>부터 <strong>Spring Batch/Quartz</strong>를 활용한 <strong>AI 분석 데이터의 정제 및 통합 적재</strong>까지, 데이터 수집부터 통계 분석에 이르는 <strong>전 과정의 자동화 파이프라인</strong>을 구축하여 <strong>데이터 누락률 0%</strong> 및 <strong>신규 확장성 50% 향상</strong> 달성.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)도로시] 세종 분석원 - 입찰 AI 시스템</span>
-        <span class="project-tech">기술 스택: Spring Boot, Docker, Jenkins</span>
-        <span class="project-role"><strong>AI 분석 데이터 기반 통계 로직</strong> 구현. <strong>Docker/Jenkins/EC2</strong> 기반 <strong>CI/CD 파이프라인</strong> 구축 및 운영. 50ms 이내 평균 응답 시간 달성.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)도로시] 레드캡 투어 - 차량 발주 시스템</span>
-        <span class="project-tech">기술 스택: Node.js, AWS Lambda/VPC/SFTP</span>
-        <span class="project-role"><strong>AWS 서버리스 아키텍처</strong> 설계. VPC/NAT Gateway를 통한 <strong>내부망 DB/NAS (SFTP) 연동</strong>. <strong>Cognito/JWT 이중 인증</strong> 및 다단계 권한 제어.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)도로시] 도로 교통 공사 - EXPD 프로그램</span>
-        <span class="project-tech">기술 스택: Electron, JS, 공학 계산</span>
-        <span class="project-role">네트워크 독립형 설치 앱 백엔드 개발. 복잡한 공학 계산 로직 구현 및 <strong>검증 결과 100% 일치</strong> 달성하여 시스템 신뢰도 입증.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)도로시] 라오스 ODA 강의 플랫폼 고도화</span>
-        <span class="project-tech">기술 스택: Spring Boot, 미디어/해외 인프라</span>
-        <span class="project-role"><strong>해외 서버 구축 및 인프라</strong> 관리. 대용량 동영상 <strong>Chunked Upload</strong> 및 <strong>Youtube Live API 연동</strong>으로 업로드 실패율 90% 감소.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)삼인시스템] 치매 노인 실종 추적 시스템</span>
-        <span class="project-tech">기술 스택: Spring Boot, 보안/권한 체계</span>
-        <span class="project-role">Spring Security 기반 <strong>다중 사용자 차등 접근 권한</strong> 체계 구현. <strong>QR 코드 연동 모바일 API</strong> 및 실시간 알림 모듈 구축.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)삼인시스템] 교육청 장비 유지관리 시스템</span>
-        <span class="project-tech">기술 스택: Spring Boot, 이중 보안/DB 혼용</span>
-        <span class="project-role"><strong>IP 기반 망 분리 이중 로그인</strong> 정책 적용. <strong>JPA/MyBatis 혼용</strong> 전략으로 레거시 데이터 접근 유연성 확보.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)삼인시스템] 콩쿨링크 공연 참여 신청 서비스</span>
-        <span class="project-tech">기술 스택: Spring Boot, 결제/대용량 파일</span>
-        <span class="project-role"><strong>Toss Pay 결제 모듈 전환</strong> 및 트랜잭션 로직 구현. 대용량 접수 데이터 및 음원 파일 <strong>ZIP/Excel 처리 기능</strong> 제공.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)삼인시스템] 한국 물기술 연구 서비스 고도화</span>
-        <span class="project-tech">기술 스택: Spring Boot, 성능 최적화 리딩</span>
-        <span class="project-role">고객 업무 로직 고도화 주도. <strong>MySQL 쿼리 튜닝</strong>으로 복잡한 조회 시 응답 시간 <strong>70% 이상 단축</strong>.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)삼인시스템] 도산서원 예약 플랫폼</span>
-        <span class="project-tech">기술 스택: Spring Boot, 배치/권한 관리</span>
-        <span class="project-role"><strong>Spring Security</strong> 기반 세분화된 권한별 접근 제어. <strong>Spring Batch</strong>를 활용한 정산 및 통계 업무 자동화.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)삼인시스템] 하나 하이텍 MES 시스템 개발</span>
-        <span class="project-tech">기술 스택: Spring Boot, MES/데이터 정합성</span>
-        <span class="project-role">레거시 시스템 재구축. Mybatis를 활용하여 대규모 생산 트랜잭션의 <strong>데이터 정합성 확보</strong> 및 실시간 반영률 30% 향상.</span>
-    </li>
-    <li>
-        <span class="project-title">[(주)삼인시스템] 도서 관리 서비스 백엔드 개발</span>
-        <span class="project-tech">기술 스택: Spring Boot, 통계/JPA</span>
-        <span class="project-role">JPA 기반 데이터 모델링. <strong>통계 쿼리 최적화</strong>를 통해 쿼리 응답 시간 <strong>90% 이상 단축</strong> (85ms 이내 유지).</span>
-    </li>
-</ul>
+<main class="sheet">
 
+    <header class="doc-head">
+        <div>
+            <p class="doc-kicker"><span class="hl">RESUME</span> / backend engineer / 경력기술서</p>
+            <h1>이현승<span class="dot">.</span></h1>
+            <p class="doc-role">백엔드 개발자 · 6년차</p>
+        </div>
+        <ul class="doc-contact">
+            <li><span>mail</span><a href="mailto:hdo03072@gmail.com">hdo03072@gmail.com</a></li>
+            <li><span>github</span><a href="https://github.com/hdo03072" target="_blank" rel="noopener">github.com/hdo03072</a></li>
+            <li><span>web</span><a href="https://hdo03072.github.io" target="_blank" rel="noopener">hdo03072.github.io</a></li>
+        </ul>
+    </header>
+
+    <div class="summary-bar">
+        <div><span class="k">total career</span><span class="v">약 5년 7개월</span></div>
+        <div><span class="k">current</span><span class="v">(주) 엠플랜잇</span></div>
+        <div><span class="k">main stack</span><span class="v">Spring Boot</span></div>
+        <div><span class="k">projects</span><span class="v">22건</span></div>
+    </div>
+
+    <!-- 01 기술 스택 -->
+    <section class="doc-section">
+        <header><span class="num">01</span><h2>기술 스택<small>skills</small></h2></header>
+        <div class="body">
+            <dl class="stack">
+                <div><dt>language / framework</dt><dd><b>Java (Spring Boot)</b>, Node.js, NestJS, JavaScript, TypeScript, JPA, MyBatis</dd></div>
+                <div><dt>database</dt><dd>MySQL, MariaDB, PostgreSQL, Oracle, <b>ClickHouse, Redis</b></dd></div>
+                <div><dt>cloud / infra</dt><dd><b>AWS (EC2, RDS, ALB, Lambda, API Gateway, S3, CloudFront, Route 53, ACM)</b>, Docker, VPC/NAT Gateway</dd></div>
+                <div><dt>ci / cd</dt><dd>AWS CodeCommit·CodePipeline·CodeDeploy, GitLab CI/CD, Jenkins</dd></div>
+                <div><dt>ai / media</dt><dd>Gemini, Gemini Omni, OpenAI, Claude, VEO, RAG, Canvas, Sharp, FFmpeg</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- 02 핵심 역량 -->
+    <section class="doc-section">
+        <header><span class="num">02</span><h2>핵심 역량<small>core competencies</small></h2></header>
+        <div class="body">
+            <ol class="competency">
+                <li><div><h3>시스템 아키텍처 및 확장성</h3><p>AWS 서버리스(Lambda/API Gateway) 기반의 고가용성 시스템 설계 및 운영 경험. Circuit Breaker, Retry 패턴 등 내결함성 전략을 적용하여 시스템 안정성 및 회복탄력성(Resilience) 확보.</p></div></li>
+                <li><div><h3>데이터 처리 및 성능 최적화</h3><p>SQL 튜닝, 인덱싱 전략, Redis 캐싱 도입을 통해 복잡한 통계 쿼리 조회 속도를 <strong>최대 90% 이상 단축</strong> (평균 응답 시간 50ms 이내 달성). JPA와 MyBatis 혼용 전략으로 데이터 접근 유연성 확보.</p></div></li>
+                <li><div><h3>보안 및 인증/인가</h3><p>Spring Security와 JWT를 활용한 인증 시스템 구축 및 AWS Cognito 연동 경험. IP 기반의 망 분리 이중 로그인부터 4단계(User, Manager, Admin, Analyst) 권한 체계까지 복잡한 접근 제어 로직 구현.</p></div></li>
+                <li><div><h3>DevOps 및 클라우드 자동화</h3><p>CodeCommit 푸시를 기준으로 CodePipeline·CodeDeploy를 통한 EC2 자동 배포 환경 구축. AWS SDK로 S3·CloudFront·ACM·Route 53을 연동해 랜딩페이지 배포, CDN, SSL 인증서 및 DNS 설정 자동화.</p></div></li>
+                <li><div><h3>네트워킹 및 외부 통합</h3><p>VPC/NAT Gateway를 통한 <strong>내부망 DB/NAS(SFTP)</strong> 접근 경로 확보. Youtube Live API, 결제 모듈(Toss Pay), SMS/Mail(SES) 등 다채널 외부 서비스 통합 연동 경험.</p></div></li>
+                <li><div><h3>생성형 AI 서비스 제품화</h3><p>Gemini, Gemini Omni, OpenAI, Claude, VEO를 연동해 광고 문구·이미지·배너·콘텐츠·스토리보드·숏폼 영상 생성 파이프라인을 구축. 모델 호출 제한, 재시도, 폴백, SSE 및 비동기 작업 처리로 생성 작업을 안정적으로 운영.</p></div></li>
+                <li><div><h3>AI 플랫폼 및 RAG</h3><p>여러 AI 제품의 계정·조직·권한·모델 사용량·비용을 통합 관리하는 플랫폼 구축. 웹페이지와 PDF·Word 문서를 수집·임베딩해 광고주별 근거 기반 답변을 제공하는 삽입형 AI 챗봇 개발.</p></div></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 03 경력 -->
+    <section class="doc-section">
+        <header><span class="num">03</span><h2>경력 사항<small>experience</small></h2></header>
+        <div class="body">
+            <article class="company">
+                <div class="company-head">
+                    <h3>(주) 엠플랜잇<span class="role">백엔드 개발자 (선임)</span></h3>
+                    <span class="period">2026.03 – 현재<span class="now">NOW</span></span>
+                </div>
+                <ul class="bullets">
+                    <li>Spring Boot, Node.js, NestJS 기반으로 배너·콘텐츠·챗봇·숏폼 등 생성형 AI 서비스의 백엔드 및 통합 운영 플랫폼을 설계·개발.</li>
+                    <li>생성형 AI 검색(GEO)용 위키 콘텐츠의 AI 생성·검수·배포와 AI 유입·전환 퍼널 분석(GA4·GTM·Search Console 연동) 백엔드를 개발.</li>
+                    <li>MySQL·ClickHouse·Redis 기반 데이터 처리, Spring Security·JWT 권한 체계, 모델별 토큰·비용·생성 이력 추적 및 AI 작업 안정화 구조를 구현.</li>
+                    <li>EC2·RDS·ALB·Route 53 인프라와 CodeCommit·CodePipeline·CodeDeploy 배포 자동화, S3·CloudFront·ACM 기반 랜딩페이지 배포 자동화 환경을 구축.</li>
+                </ul>
+            </article>
+            <article class="company">
+                <div class="company-head">
+                    <h3>(주) 도로시<span class="role">백엔드 개발자 (프로)</span></h3>
+                    <span class="period">2024.08 – 2026.03</span>
+                </div>
+                <ul class="bullets">
+                    <li>Node.js 및 Spring Boot 기반의 신규 서비스 백엔드 개발 주도. AWS 서버리스 아키텍처 및 클린 아키텍처 원칙 적용.</li>
+                    <li>Redis 캐싱 전략 및 SQL 튜닝을 통해 응답 속도 <strong>90% 이상 단축</strong>. Cognito를 통한 토큰 기반 인증 계층 강화.</li>
+                </ul>
+            </article>
+            <article class="company">
+                <div class="company-head">
+                    <h3>(주) 삼인시스템<span class="role">백엔드 개발자 (선임)</span></h3>
+                    <span class="period">2021.03 – 2024.06</span>
+                </div>
+                <ul class="bullets">
+                    <li>Spring Boot 기반 엔터프라이즈 시스템(MES, 예약 플랫폼 등) 개발 및 유지보수. Circuit Breaker 등 <strong>내결함성 전략</strong> 도입.</li>
+                    <li>JPA/쿼리 최적화로 DB 부하 <strong>30% 감소</strong>. GitLab Runner와 AWS Lambda 연동 CI/CD로 <strong>배포 시간 50% 단축</strong>.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- 04 프로젝트 -->
+    <section class="doc-section">
+        <header><span class="num">04</span><h2>주요 프로젝트<small>project highlights</small></h2></header>
+        <div class="body">
+
+            <div class="project-group">
+                <h3 class="group-title">(주) 엠플랜잇 <span>10</span></h3>
+                <article class="project">
+                    <div class="project-head"><h4>위키(GEO) 운영 플랫폼 백엔드 개발</h4><span class="period">2026.11 – 현재</span></div>
+                    <p class="tech">Spring Boot 4 / Java 17 / MyBatis / MySQL / Spring Security / JWT / OpenAI / GA4·GTM·Search Console API / AWS S3·CodePipeline</p>
+                    <p>UTM·Referrer 기반으로 20여 종의 AI 유입원을 판별하고 추적 스크립트와 GTM 태그로 방문·클릭·상담·구매 전환을 수집해 퍼널·유입원별 추이 집계 API를 개발. GA4·Search Console 데이터 스케줄 동기화, OpenAI 기반 근거 검증형 원고 초안 생성·AI 교정, S3·CodePipeline을 이용한 위키 정적 사이트 빌드·배포를 구현.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>AI Lab 통합 플랫폼 백엔드 개발</h4><span class="period">2026.05 – 2026.09</span></div>
+                    <p class="tech">Spring Boot / Java / MyBatis / MySQL / ClickHouse / Caffeine / JWT / AWS S3</p>
+                    <p>Banner Fit·Lite, Reels Studio, AI 챗봇을 공통 계정·조직·권한 체계로 통합. 모델별 프롬프트·토큰·비용과 사용자 활동을 관리하고, ClickHouse 기반으로 유입·매출·상품·검색·장바구니 이탈·페이지 행동 분석 API를 개발. 캐시와 병렬 쿼리 처리로 대용량 리포트 조회 구조를 최적화.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>웹사이트 삽입형 AI 챗봇 및 위젯 개발</h4><span class="period">2026.08</span></div>
+                    <p class="tech">NestJS / TypeScript / Gemini / TypeORM / MySQL / RAG / SSE</p>
+                    <p>웹페이지와 PDF·Word 문서를 수집·파싱·청크화·임베딩해 광고주별 지식베이스를 구축. 허용 도메인 검증, 대화 이력, 사이트별 테마와 iframe 위젯을 구현하여 다양한 고객 사이트에 재사용 가능한 근거 기반 상담 구조를 완성.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>Reels Studio - AI 숏폼 영상 자동 생성 플랫폼</h4><span class="period">2026.07 – 2026.08</span></div>
+                    <p class="tech">Node.js / Express / TypeScript / Gemini Image / OpenAI / VEO / Gemini Omni / FFmpeg / MySQL / AWS S3</p>
+                    <p>아이디어 입력부터 스토리보드·키프레임 생성, 장면 승인, VEO·Gemini Omni 영상 렌더링 및 FFmpeg 최종 합성까지의 파이프라인을 구현. 비동기 작업 상태, 재시도, 생성 이력·비용과 S3 결과물을 관리할 수 있는 운영 구조를 구축.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>Banner Fit Lite - AI 간편 광고 소재 생성 플랫폼</h4><span class="period">2026.07 – 2026.08</span></div>
+                    <p class="tech">Node.js / Express / Gemini / OpenAI / Kling AI / Gemini Omni / Sharp / FFmpeg / MySQL / AWS S3</p>
+                    <p>광고 문구·이미지·영상 소재 생성 API와 매체 규격별 리사이즈·영상 후처리를 구현. 생성 요청·결과·비용 이력을 MySQL에 저장하고, S3 결과물 관리와 CodePipeline·CodeDeploy 기반 EC2 자동 배포를 구성.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>Banner Fit Edit - AI 광고 배너 생성·편집 플랫폼</h4><span class="period">2026.06 – 2026.07</span></div>
+                    <p class="tech">Node.js / Express / Gemini / OpenAI / Canvas / Sharp / Fabric.js / ag-psd / MySQL / AWS S3</p>
+                    <p>AI 광고 문구·배경 생성, 한글 줄바꿈·텍스트 효과·로고·그라데이션을 반영하는 이미지 합성 엔진과 SSE 실시간 생성 결과를 구현. 매체별 규격 변환과 레이어 기반 PSD 내보내기로 생성부터 후속 편집까지 연결.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>쏙쏙컴퍼니 상품 비교·상담 플랫폼</h4><span class="period">2026.05</span></div>
+                    <p class="tech">Spring Boot / Java / MyBatis / MySQL / Spring Security / JWT</p>
+                    <p>상품·카테고리·옵션·부가서비스·제휴카드·FAQ·상담 신청 API와 관리자 권한 체계를 개발. 방문·전환 추적, 상담 처리, 운영 로그와 통계·상담 데이터 Excel 다운로드 기능을 구현.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>광고주 랜딩페이지 자동 배포 플랫폼</h4><span class="period">2026.04 – 2026.05</span></div>
+                    <p class="tech">Spring Boot / Java / MyBatis / MySQL / AWS S3·CloudFront·Route 53·ACM</p>
+                    <p>광고주 등록 시 S3 업로드, CloudFront Distribution·OAC 생성, ACM 인증서 발급·DNS 검증, Route 53 Alias 연결과 캐시 무효화가 이어지는 배포 파이프라인을 AWS SDK로 자동화.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>Content Engine - AI 콘텐츠 자동화 플랫폼</h4><span class="period">2026.04</span></div>
+                    <p class="tech">Next.js / TypeScript / Anthropic Claude / OpenAI / Zustand / n8n</p>
+                    <p>여행·마케팅 콘텐츠의 입력, AI 생성, 품질 검수, Markdown·HTML 변환, 미리보기와 등록 과정을 단계화. 서버 프록시로 AI 키를 보호하고 지역·서비스 API와 n8n 웹훅을 연결해 콘텐츠 등록 흐름을 자동화.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>DDDA 여행 콘텐츠·커뮤니티 플랫폼 백엔드</h4><span class="period">2026.03 – 2026.04</span></div>
+                    <p class="tech">Spring Boot / Java / MyBatis / MySQL / Redis / Spring Security / OAuth2 / AWS S3</p>
+                    <p>공통 도메인을 중심으로 사용자 API·관리자·크리에이터 애플리케이션을 분리한 멀티 모듈 구조를 설계. MyBatis 기반 콘텐츠·도시·커뮤니티·광고·SEO API와 OAuth2 로그인, 권한 분리, S3 파일 및 Redis 연동을 구현.</p>
+                </article>
+            </div>
+
+            <div class="project-group">
+                <h3 class="group-title">(주) 도로시 <span>05</span></h3>
+                <article class="project">
+                    <div class="project-head"><h4>가나안 - 메일 OCR 및 입찰 데이터 통합 시스템</h4></div>
+                    <p class="tech">Node.js / JavaScript / Spring Boot / Java / MyBatis / PostgreSQL</p>
+                    <p><strong>Node.js/IMAP</strong> 기반의 <strong>비정형 입찰 데이터 수집·표준화</strong>부터 <strong>Spring Batch/Quartz</strong>를 활용한 <strong>AI 분석 데이터의 정제 및 통합 적재</strong>까지, 데이터 수집부터 통계 분석에 이르는 <strong>전 과정의 자동화 파이프라인</strong>을 구축하여 <strong>데이터 누락률 0%</strong> 및 <strong>신규 확장성 50% 향상</strong> 달성.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>세종 분석원 - 입찰 AI 시스템</h4></div>
+                    <p class="tech">Spring Boot / Docker / Jenkins</p>
+                    <p><strong>AI 분석 데이터 기반 통계 로직</strong> 구현. <strong>Docker/Jenkins/EC2</strong> 기반 <strong>CI/CD 파이프라인</strong> 구축 및 운영. 50ms 이내 평균 응답 시간 달성.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>레드캡 투어 - 차량 발주 시스템</h4></div>
+                    <p class="tech">Node.js / AWS Lambda·VPC·SFTP</p>
+                    <p><strong>AWS 서버리스 아키텍처</strong> 설계. VPC/NAT Gateway를 통한 <strong>내부망 DB/NAS (SFTP) 연동</strong>. <strong>Cognito/JWT 이중 인증</strong> 및 다단계 권한 제어.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>도로 교통 공사 - EXPD 프로그램</h4></div>
+                    <p class="tech">Electron / JavaScript / 공학 계산</p>
+                    <p>네트워크 독립형 설치 앱 백엔드 개발. 복잡한 공학 계산 로직 구현 및 <strong>검증 결과 100% 일치</strong> 달성하여 시스템 신뢰도 입증.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>라오스 ODA 강의 플랫폼 고도화</h4></div>
+                    <p class="tech">Spring Boot / 미디어 / 해외 인프라</p>
+                    <p><strong>해외 서버 구축 및 인프라</strong> 관리. 대용량 동영상 <strong>Chunked Upload</strong> 및 <strong>Youtube Live API 연동</strong>으로 업로드 실패율 90% 감소.</p>
+                </article>
+            </div>
+
+            <div class="project-group">
+                <h3 class="group-title">(주) 삼인시스템 <span>07</span></h3>
+                <article class="project">
+                    <div class="project-head"><h4>치매 노인 실종 추적 시스템</h4></div>
+                    <p class="tech">Spring Boot / 보안·권한 체계</p>
+                    <p>Spring Security 기반 <strong>다중 사용자 차등 접근 권한</strong> 체계 구현. <strong>QR 코드 연동 모바일 API</strong> 및 실시간 알림 모듈 구축.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>교육청 장비 유지관리 시스템</h4></div>
+                    <p class="tech">Spring Boot / 이중 보안 / DB 혼용</p>
+                    <p><strong>IP 기반 망 분리 이중 로그인</strong> 정책 적용. <strong>JPA/MyBatis 혼용</strong> 전략으로 레거시 데이터 접근 유연성 확보.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>콩쿨링크 공연 참여 신청 서비스</h4></div>
+                    <p class="tech">Spring Boot / 결제 / 대용량 파일</p>
+                    <p><strong>Toss Pay 결제 모듈 전환</strong> 및 트랜잭션 로직 구현. 대용량 접수 데이터 및 음원 파일 <strong>ZIP/Excel 처리 기능</strong> 제공.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>한국 물기술 연구 서비스 고도화</h4></div>
+                    <p class="tech">Spring Boot / 성능 최적화 리딩</p>
+                    <p>고객 업무 로직 고도화 주도. <strong>MySQL 쿼리 튜닝</strong>으로 복잡한 조회 시 응답 시간 <strong>70% 이상 단축</strong>.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>도산서원 예약 플랫폼</h4></div>
+                    <p class="tech">Spring Boot / 배치 / 권한 관리</p>
+                    <p><strong>Spring Security</strong> 기반 세분화된 권한별 접근 제어. <strong>Spring Batch</strong>를 활용한 정산 및 통계 업무 자동화.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>하나 하이텍 MES 시스템 개발</h4></div>
+                    <p class="tech">Spring Boot / MES / 데이터 정합성</p>
+                    <p>레거시 시스템 재구축. MyBatis를 활용하여 대규모 생산 트랜잭션의 <strong>데이터 정합성 확보</strong> 및 실시간 반영률 30% 향상.</p>
+                </article>
+                <article class="project">
+                    <div class="project-head"><h4>도서 관리 서비스 백엔드 개발</h4></div>
+                    <p class="tech">Spring Boot / 통계 / JPA</p>
+                    <p>JPA 기반 데이터 모델링. <strong>통계 쿼리 최적화</strong>를 통해 쿼리 응답 시간 <strong>90% 이상 단축</strong> (85ms 이내 유지).</p>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="doc-foot">
+        <span>이현승 · 백엔드 경력기술서</span>
+        <span>hdo03072.github.io</span>
+    </footer>
+</main>
+
+<script>
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+    });
+</script>
 </body>
 </html>

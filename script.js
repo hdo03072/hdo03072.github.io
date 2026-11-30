@@ -1,100 +1,261 @@
-function calculateCareerYear() {
-    const startDate = new Date('2021-03-01');
+const CAREER_START = new Date('2021-03-01');
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function careerMonths() {
     const today = new Date();
-
-    let years = today.getFullYear() - startDate.getFullYear();
-    let months = today.getMonth() - startDate.getMonth();
-
-    if (months < 0 || (months === 0 && today.getDate() < startDate.getDate())) {
-        years--;
-        months += 12;
-    }
-
-    const totalMonths = years * 12 + months;
-    const careerYear = Math.floor(totalMonths / 12) + 1;
-    return `주요 경력 (2021.03 ~ 현재 [${careerYear}년차])`;
+    let months = (today.getFullYear() - CAREER_START.getFullYear()) * 12 + (today.getMonth() - CAREER_START.getMonth());
+    if (today.getDate() < CAREER_START.getDate()) months--;
+    return months;
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-
-    const durationElement = document.getElementById('duration');
-    if (durationElement) {
-        durationElement.textContent = calculateCareerYear();
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-
-            document.querySelectorAll('.main-nav a').forEach(item => {
-                item.classList.remove('active');
-            });
-            this.classList.add('active');
+function initTheme() {
+    const root = document.documentElement;
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
         });
     });
+}
 
-    const sections = document.querySelectorAll('section, .hero');
-    const navLinks = document.querySelectorAll('.main-nav a');
+function initProgress() {
+    const bar = document.querySelector('.progress');
+    if (!bar) return;
+    let ticking = false;
+    const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+        ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+}
 
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.3
+function initStats() {
+    const months = careerMonths();
+    const year = document.getElementById('json-year');
+    if (year) year.textContent = Math.floor(months / 12) + 1;
+
+    const foot = document.getElementById('foot-career');
+    if (foot) foot.textContent = `${Math.floor(months / 12)}년 ${months % 12}개월`;
+
+    const projects = document.querySelectorAll('.accordion-item').length;
+    const stat = document.getElementById('json-projects');
+    if (stat && projects) stat.textContent = projects;
+
+    const footerYear = document.getElementById('year');
+    if (footerYear) footerYear.textContent = new Date().getFullYear();
+}
+
+/* $ curl ... 명령을 타이핑한 뒤 응답 줄을 순서대로 보여준다 */
+function initTerminal() {
+    const term = document.querySelector('.terminal');
+    const typed = term?.querySelector('.typed');
+    if (!term || !typed) return;
+
+    const text = typed.dataset.text || typed.textContent;
+    if (REDUCED_MOTION) { term.classList.add('done'); return; }
+
+    term.classList.add('typing');
+    typed.textContent = '';
+    let i = 0;
+    const step = () => {
+        typed.textContent = text.slice(0, ++i);
+        if (i < text.length) {
+            setTimeout(step, 28 + Math.random() * 40);
+        } else {
+            setTimeout(() => {
+                term.classList.remove('typing');
+                term.classList.add('done');
+            }, 260);
+        }
+    };
+    setTimeout(step, 700);
+}
+
+/* "기술: A, B, C" → 텍스트 목록 */
+function initTechList() {
+    document.querySelectorAll('.tech-summary').forEach(el => {
+        const items = el.textContent.replace(/^\s*기술\s*:\s*/, '').split(/\s*,\s*/).map(s => s.trim()).filter(Boolean);
+        if (!items.length) return;
+        el.setAttribute('aria-label', `기술: ${items.join(', ')}`);
+        el.textContent = '';
+        items.forEach(name => {
+            const t = document.createElement('span');
+            t.className = 't';
+            t.textContent = name;
+            el.appendChild(t);
+        });
+    });
+}
+
+/* "[라벨] 설명" 형태의 업무 요약을 라벨 + 설명 두 칸으로 나눈다 */
+function initJobTags() {
+    document.querySelectorAll('.job-description > li').forEach(li => {
+        const first = li.firstChild;
+        if (!first || first.nodeType !== Node.TEXT_NODE) return;
+        const m = first.textContent.match(/^\s*\[([^\]]+)\]\s*/);
+        if (!m) return;
+        first.textContent = first.textContent.slice(m[0].length);
+
+        const body = document.createElement('span');
+        while (li.firstChild) body.appendChild(li.firstChild);
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = m[1];
+        li.append(tag, body);
+        li.classList.add('has-tag');
+    });
+}
+
+function normalizePeriod(raw) {
+    const text = raw.replace(/^\s*\d+차\s*:\s*/, '').replace(/(\d{4})-(\d{2})/g, '$1.$2').trim();
+    const [from, to] = text.split(/\s*~\s*/);
+    return from && to && from === to ? from : text.replace(/\s*~\s*/, ' – ');
+}
+
+/* 프로젝트 기간은 헤더 오른쪽으로, 팀 구성은 한 줄 메타로, 소제목 번호는 정리 */
+function initProjectMeta() {
+    document.querySelectorAll('.accordion-item').forEach(item => {
+        const header = item.querySelector('.accordion-header');
+        const content = item.querySelector('.accordion-content');
+        if (!header || !content) return;
+
+        content.querySelectorAll('h4').forEach(h4 => {
+            const label = h4.textContent.trim();
+            const next = h4.nextElementSibling;
+
+            if (label === '프로젝트 기간' && next) {
+                const period = document.createElement('span');
+                period.className = 'period';
+                period.textContent = normalizePeriod(next.textContent);
+                header.insertBefore(period, header.querySelector('.icon'));
+                h4.classList.add('meta-hidden');
+                next.classList.add('meta-hidden');
+                return;
+            }
+
+            if (label === '프로젝트 팀 구성' && next) {
+                const team = document.createElement('p');
+                team.className = 'team';
+                team.innerHTML = '<span>TEAM</span>';
+                team.append(next.textContent.trim());
+                next.replaceWith(team);
+                h4.classList.add('meta-hidden');
+                return;
+            }
+
+            const m = label.match(/^\[(\d+)\]\s*(.+)$/);
+            if (m) {
+                h4.textContent = '';
+                const n = document.createElement('span');
+                n.className = 'n';
+                n.textContent = m[1].padStart(2, '0');
+                h4.append(n, m[2].replace(/^프로젝트\s*/, ''));
+            }
+        });
+    });
+}
+
+/* 회사별: 재직 중 표시, 프로젝트 수 */
+function initExperienceMeta() {
+    document.querySelectorAll('.experience-item').forEach(item => {
+        const head = item.querySelector('.exp-head');
+        const period = head?.querySelector('.exp-period');
+        const count = item.querySelectorAll('.accordion-item').length;
+
+        if (period && /현재/.test(period.textContent)) {
+            const now = document.createElement('span');
+            now.className = 'exp-now';
+            now.textContent = 'NOW';
+            period.appendChild(now);
+        }
+        if (head && count) {
+            const meta = document.createElement('div');
+            meta.className = 'exp-meta';
+            meta.innerHTML = `projects <b>${String(count).padStart(2, '0')}</b>`;
+            head.appendChild(meta);
+        }
+        const countEl = item.querySelector('.project-count');
+        if (countEl && count) countEl.textContent = String(count).padStart(2, '0');
+    });
+}
+
+function initAccordion() {
+    const headers = document.querySelectorAll('.accordion-header');
+
+    const setOpen = (header, open) => {
+        const content = document.getElementById(header.dataset.target);
+        if (!content) return;
+        header.setAttribute('aria-expanded', String(open));
+        header.closest('.accordion-item')?.classList.toggle('open', open);
+        content.style.maxHeight = open ? content.scrollHeight + 'px' : null;
     };
 
-    const sectionObserver = new IntersectionObserver((entries) => {
+    headers.forEach(header => {
+        header.setAttribute('aria-controls', header.dataset.target);
+        header.addEventListener('click', () => {
+            const willOpen = header.getAttribute('aria-expanded') !== 'true';
+            headers.forEach(other => {
+                if (other !== header && other.getAttribute('aria-expanded') === 'true') setOpen(other, false);
+            });
+            setOpen(header, willOpen);
+        });
+    });
+
+    window.addEventListener('resize', () => {
+        document.querySelectorAll('.accordion-header[aria-expanded="true"]').forEach(h => {
+            const content = document.getElementById(h.dataset.target);
+            if (content) content.style.maxHeight = content.scrollHeight + 'px';
+        });
+    });
+}
+
+function initNav() {
+    const links = document.querySelectorAll('.main-nav a[href^="#"]');
+    const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const setActive = id => links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) setActive(entry.target.id);
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+    if (window.location.hash) setActive(window.location.hash.slice(1));
+}
+
+function initReveal() {
+    const targets = document.querySelectorAll('.reveal');
+    if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
+        targets.forEach(t => t.classList.add('in'));
+        return;
+    }
+    const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                const id = entry.target.id;
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
-                });
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(t => observer.observe(t));
+}
 
-    sections.forEach(section => {
-        sectionObserver.observe(section);
-    });
-
-    const currentHash = window.location.hash;
-    if (currentHash) {
-        document.querySelector(`.main-nav a[href="${currentHash}"]`)?.classList.add('active');
-    } else {
-        // Default to 'Hero' as active if no hash
-        document.querySelector('.main-nav a[href="#hero"]') && document.querySelector('.main-nav a[href="#hero"]').classList.add('active');
-    }
-
-    document.querySelectorAll('.accordion-header').forEach(header => {
-        header.addEventListener('click', () => {
-            const targetId = header.dataset.target;
-            const content = document.getElementById(targetId);
-            const isExpanded = header.getAttribute('aria-expanded') === 'true';
-
-            header.setAttribute('aria-expanded', !isExpanded);
-            content.setAttribute('aria-expanded', !isExpanded);
-
-            if (isExpanded) {
-                content.style.maxHeight = null;
-            } else {
-                content.style.maxHeight = content.scrollHeight + "px";
-            }
-
-            document.querySelectorAll('.accordion-header').forEach(otherHeader => {
-                if (otherHeader !== header && otherHeader.getAttribute('aria-expanded') === 'true') {
-                    otherHeader.setAttribute('aria-expanded', 'false');
-                    const otherContent = document.getElementById(otherHeader.dataset.target);
-                    otherContent.setAttribute('aria-expanded', 'false');
-                    otherContent.style.maxHeight = null;
-                }
-            });
-        });
-    });
+document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initProgress();
+    initStats();
+    initTerminal();
+    initTechList();
+    initJobTags();
+    initProjectMeta();
+    initExperienceMeta();
+    initAccordion();
+    initNav();
+    initReveal();
 });

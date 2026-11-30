@@ -1,169 +1,164 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>이현승 - 백엔드 포트폴리오</title>
+    <meta name="description" content="요청부터 응답까지 안정적인 API와 데이터 처리, AWS 인프라를 설계하는 백엔드 개발자 이현승의 포트폴리오.">
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="./style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
     <link rel="icon" type="image/png" href="./favicon.png">
-
-    <script src="./script.js"></script>
+    <script src="./script.js" defer></script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="header">
     <div class="container">
-        <h1 class="site-title">Hyunseung Lee</h1>
-        <nav class="main-nav">
+        <a href="#hero" class="brand" aria-label="홈으로"><span class="prompt">~/</span>hyunseung.lee<span class="cursor" aria-hidden="true"></span></a>
+        <nav class="main-nav" aria-label="주요 메뉴">
             <ul>
-                <li><a href="#about">소개</a></li>
-                <li><a href="#skills">기술</a></li>
-                <li><a href="#experience">경력 및 프로젝트</a></li>
-                <li><a href="#contact">연락</a></li>
-                <li><a href="./resume.html">경력 기술서</a></li>
+                <li><a href="#about"><span class="num">01</span>about</a></li>
+                <li><a href="#skills"><span class="num">02</span>stack</a></li>
+                <li><a href="#experience"><span class="num">03</span>experience</a></li>
+                <li><a href="#contact"><span class="num">04</span>contact</a></li>
             </ul>
         </nav>
+        <div class="header-actions">
+            <a href="./resume.html" class="text-btn hide-sm">resume</a>
+            <button type="button" class="text-btn theme-toggle" aria-label="라이트/다크 테마 전환"><span class="label-dark">dark</span><span class="label-light">light</span></button>
+        </div>
     </div>
 </header>
 
 <main>
     <section id="hero" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <img src="./kong.jpeg" alt="프로필 사진" class="profile-pic">
-                <h2 class="hero-title">안녕하세요, 백엔드 개발자 이현승입니다!</h2>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <div class="hero-meta">
+                    <img src="./kong.jpeg" alt="이현승 프로필 사진" class="avatar">
+                    <div class="who"><strong>이현승</strong><span>Backend Engineer · Seoul</span></div>
+                    <span class="status">now @ (주)엠플랜잇</span>
+                </div>
+                <h1 class="hero-title">요청부터 <span class="mark">응답</span>까지,<br>끝까지 책임지는<br>백엔드 개발자<span class="hl">.</span></h1>
                 <p class="hero-description">
-                    <span>안녕하세요.</span>
-                    <span>저는 효율적이고 견고한 백엔드 시스템을 설계하고 개발하는 백엔드 개발자 이현승입니다.</span>
-                    <span>새로운 기술 학습과 문제 해결에 항상 열정적이며, 최적화된 코드를 통해 사용자 경험(UX)을 간접적으로 개선하는 일에 집중합니다.</span>
+                    Spring Boot·Node.js로 API 설계, 데이터 처리, 인증·인가, AWS 인프라와 배포 자동화까지 —
+                    서비스가 <strong>빠르고 안정적으로 돌아가는 구조</strong>를 만듭니다. 생성형 AI 연동도 그 위에서 운영 가능하게 붙입니다.
                 </p>
-                <div class="social-links">
-                    <a href="https://github.com/hdo03072" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <div class="hero-cta">
+                    <a href="#experience" class="btn btn-primary">프로젝트 보기 <i class="fas fa-arrow-down"></i></a>
+                    <a href="./resume.html" class="btn">경력기술서 <i class="fas fa-arrow-right"></i></a>
                 </div>
+                <div class="hero-foot">
+                    <span>career <b id="foot-career">5년 9개월</b></span>
+                    <span>main <b>Spring Boot · Node.js</b></span>
+                    <span>based in <b>Seoul</b></span>
+                </div>
+            </div>
+
+            <div class="terminal" role="img" aria-label="자기소개 API 응답: 이현승, Backend Engineer, 2021년 3월부터 경력, 주력 Spring Boot·Node.js·NestJS">
+                <div class="terminal-bar"><span class="dots"><i></i><i></i><i></i></span><span>zsh — 80×24</span></div>
+<div class="terminal-body" aria-hidden="true">
+<span class="ln cmd"><span class="c-prompt">$</span> <span class="typed" data-text="curl -s api.hyunseung.dev/v1/me">curl -s api.hyunseung.dev/v1/me</span><span class="t-cursor"></span></span>
+<span class="ln res" style="--i:0">&nbsp;</span>
+<span class="ln res" style="--i:1"><span class="c-dim">HTTP/1.1</span> <span class="c-ok">200 OK</span> <span class="c-dim">· <span id="json-ms">38</span>ms</span></span>
+<span class="ln res" style="--i:2"><span class="c-dim">content-type: application/json</span></span>
+<span class="ln res" style="--i:3">&nbsp;</span>
+<span class="ln res" style="--i:4">{</span>
+<span class="ln res" style="--i:5">  <span class="c-key">"name"</span>: <span class="c-str">"이현승"</span>,</span>
+<span class="ln res" style="--i:6">  <span class="c-key">"role"</span>: <span class="c-str">"Backend Engineer"</span>,</span>
+<span class="ln res" style="--i:7">  <span class="c-key">"career"</span>: { <span class="c-key">"since"</span>: <span class="c-str">"2021.03"</span>, <span class="c-key">"year"</span>: <span class="c-num" id="json-year">6</span> },</span>
+<span class="ln res" style="--i:8">  <span class="c-key">"projects"</span>: <span class="c-num" id="json-projects">22</span>,</span>
+<span class="ln res" style="--i:9">  <span class="c-key">"stack"</span>: [<span class="c-str">"Spring Boot"</span>, <span class="c-str">"Node.js"</span>, <span class="c-str">"NestJS"</span>],</span>
+<span class="ln res" style="--i:10">  <span class="c-key">"focus"</span>: [</span>
+<span class="ln res" style="--i:11">    <span class="c-str">"API &amp; data design"</span>,</span>
+<span class="ln res" style="--i:12">    <span class="c-str">"AWS infra &amp; CI/CD"</span>,</span>
+<span class="ln res" style="--i:13">    <span class="c-str">"AI integration"</span></span>
+<span class="ln res" style="--i:14">  ]</span>
+<span class="ln res" style="--i:15">}</span>
+</div>
             </div>
         </div>
     </section>
 
-    <section id="about" class="about section-padding">
-        <div class="container">
-            <h2 class="section-title">소개</h2>
-            <p class="about-description">
-                <span>저는 <b>사용자의 경험(UX)</b>이 프론트엔드뿐만 아니라 데이터 처리 및 응답 속도에서 시작된다고 믿는 백엔드 개발자입니다.</span>
-                <span><b>Spring Boot</b>를 주력으로 다루며, 시스템의 안정성과 효율성을 최우선으로 고려하여 견고하고 확장 가능한 아키텍처를 구축하는 것을 즐깁니다.</span>
-                <span>또한, <b>효율적인 팀워크와 동료와의 긴밀한 협업</b>이 프로젝트 성공의 핵심이라고 믿으며, 열린 소통을 중요시합니다.</span>
-                <span>새로운 기술 스택을 빠르게 학습하여 서비스에 적용하는 것에 열정을 가지고 있습니다.</span>
-            </p>
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Spring Boot</span><span>Node.js</span><span>NestJS</span><span>MyBatis</span><span>MySQL</span><span>ClickHouse</span><span>Redis</span><span>Gemini</span><span>OpenAI</span><span>Claude</span><span>VEO</span><span>RAG</span><span>FFmpeg</span><span>AWS</span><span>CodePipeline</span><span>CloudFront</span><span>GA4</span><span>GTM</span>
+            <span>Spring Boot</span><span>Node.js</span><span>NestJS</span><span>MyBatis</span><span>MySQL</span><span>ClickHouse</span><span>Redis</span><span>Gemini</span><span>OpenAI</span><span>Claude</span><span>VEO</span><span>RAG</span><span>FFmpeg</span><span>AWS</span><span>CodePipeline</span><span>CloudFront</span><span>GA4</span><span>GTM</span>
         </div>
-    </section>
+    </div>
 
-    <section id="skills" class="skills section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title">기술 스택</h2>
-            <div class="skills-grid">
-
-                <div class="skill-item">
-                    <i class="fas fa-code skill-icon" style="color: #3178C6;"></i>
-                    <p><span class="skill-name">Languages</span><span class="skill-detail">Java · TypeScript<br>JavaScript</span></p>
+    <section id="about" class="section about">
+        <div class="container section-grid">
+            <div class="section-label">
+                <span class="num">01 /</span>
+                <h2>소개</h2>
+                <span class="route"><span class="method">GET</span>/about</span>
+            </div>
+            <div class="reveal">
+                <p class="statement">사용자 경험은 화면이 아니라 <em>응답 속도와 데이터 처리</em>에서 시작된다고 믿습니다.</p>
+                <div class="about-text">
+                    <p>저는 <b>사용자의 경험(UX)</b>이 프론트엔드뿐만 아니라 데이터 처리 및 응답 속도에서 시작된다고 믿는 백엔드 개발자입니다.</p>
+                    <p><b>Spring Boot</b>를 주력으로 다루며, 시스템의 안정성과 효율성을 최우선으로 고려하여 견고하고 확장 가능한 아키텍처를 구축하는 것을 즐깁니다.</p>
+                    <p><b>효율적인 팀워크와 동료와의 긴밀한 협업</b>이 프로젝트 성공의 핵심이라고 믿으며, 열린 소통을 중요시합니다.</p>
+                    <p>새로운 기술 스택을 빠르게 학습하여 서비스에 적용하는 것에 열정을 가지고 있습니다.</p>
                 </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-server skill-icon" style="color: #6DB33F;"></i>
-                    <p><span class="skill-name">Backend</span><span class="skill-detail">Spring Boot · Node.js<br>Express</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-layer-group skill-icon"></i>
-                    <p><span class="skill-name">Data Access</span><span class="skill-detail">JPA · MyBatis</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-database skill-icon" style="color: #4479A1;"></i>
-                    <p><span class="skill-name">Databases</span><span class="skill-detail">MySQL · PostgreSQL<br>ClickHouse · Redis · Caffeine</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-robot skill-icon" style="color: #A855F7;"></i>
-                    <p><span class="skill-name">AI Models</span><span class="skill-detail">Gemini · OpenAI · Claude<br>VEO · Gemini Omni</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-brain skill-icon" style="color: #8B5CF6;"></i>
-                    <p><span class="skill-name">RAG</span><span class="skill-detail">Embeddings · Vector Search</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fab fa-git-alt skill-icon" style="color: #F1502F;"></i>
-                    <p><span class="skill-name">Version Control</span><span class="skill-detail">Git · GitHub</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fab fa-aws skill-icon" style="color: #FF9900;"></i>
-                    <p><span class="skill-name">AWS Compute</span><span class="skill-detail">EC2 · RDS · ALB</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-cloud-upload-alt skill-icon" style="color: #FF9900;"></i>
-                    <p><span class="skill-name">AWS Delivery</span><span class="skill-detail">S3 · CloudFront<br>Route 53 · ACM</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-code-branch skill-icon" style="color: #F59E0B;"></i>
-                    <p><span class="skill-name">AWS CI/CD</span><span class="skill-detail">CodeCommit · CodePipeline<br>CodeDeploy</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-tools skill-icon"></i>
-                    <p><span class="skill-name">Build Tools</span><span class="skill-detail">Gradle · Maven</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-file-alt skill-icon"></i>
-                    <p><span class="skill-name">API Docs</span><span class="skill-detail">Swagger · OpenAPI</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-shield-alt skill-icon" style="color: #22C55E;"></i>
-                    <p><span class="skill-name">Security</span><span class="skill-detail">Spring Security · JWT<br>OAuth2 · Cognito</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-sync-alt skill-icon" style="color: #3B82F6;"></i>
-                    <p><span class="skill-name">Async Processing</span><span class="skill-detail">SSE · Job Queue<br>Scheduler · CompletableFuture</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-eye skill-icon" style="color: #06B6D4;"></i>
-                    <p><span class="skill-name">Observability</span><span class="skill-detail">CloudWatch · Scouter APM · Sentry<br>Winston · Logback</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fab fa-docker skill-icon" style="color: #2496ED;"></i>
-                    <p><span class="skill-name">Runtime &amp; Containers</span><span class="skill-detail">Docker · PM2 · Linux</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-photo-video skill-icon" style="color: #14B8A6;"></i>
-                    <p><span class="skill-name">Media Processing</span><span class="skill-detail">Canvas · Sharp · FFmpeg</span></p>
-                </div>
-
-                <div class="skill-item">
-                    <i class="fas fa-vial skill-icon"></i>
-                    <p><span class="skill-name">Testing</span><span class="skill-detail">JUnit</span></p>
-                </div>
-
+                <ul class="principles">
+                    <li><span class="idx">P-01</span><h3>AI를 제품으로</h3><p>생성 모델 호출을 제한·재시도·폴백·비동기 작업으로 감싸 운영 가능한 파이프라인으로 만듭니다.</p></li>
+                    <li><span class="idx">P-02</span><h3>성능과 안정성</h3><p>쿼리 튜닝, 캐싱, 병렬 집계로 응답 시간을 줄이고 실패에 버티는 구조를 설계합니다.</p></li>
+                    <li><span class="idx">P-03</span><h3>자동화된 운영</h3><p>AWS 인프라, CI/CD, CDN·SSL·DNS 설정 같은 반복 작업을 코드로 자동화합니다.</p></li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <section id="experience" class="experience section-padding">
+    <section id="skills" class="section skills">
+        <div class="container section-grid">
+            <div class="section-label">
+                <span class="num">02 /</span>
+                <h2>기술 스택</h2>
+                <span class="route"><span class="method">GET</span>/stack</span>
+            </div>
+            <dl class="stack-table reveal">
+                <div class="stack-row"><dt><span class="key">backend</span>.language</dt><dd><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>Spring Boot</span><span>Node.js</span><span>Express</span><span>NestJS</span><span>JPA</span><span>MyBatis</span><span>Gradle</span><span>Maven</span><span>Swagger</span><span>JUnit</span></dd></div>
+                <div class="stack-row"><dt><span class="key">data</span>.analytics</dt><dd><span>MySQL</span><span>PostgreSQL</span><span>ClickHouse</span><span>Redis</span><span>Caffeine</span><span>GA4</span><span>GTM</span><span>Search Console</span></dd></div>
+                <div class="stack-row"><dt><span class="key">ai</span>.media</dt><dd><span>Gemini</span><span>OpenAI</span><span>Claude</span><span>VEO</span><span>Gemini Omni</span><span>RAG · Embeddings</span><span>Vector Search</span><span>Canvas</span><span>Sharp</span><span>FFmpeg</span></dd></div>
+                <div class="stack-row"><dt><span class="key">cloud</span>.devops</dt><dd><span>EC2</span><span>RDS</span><span>ALB</span><span>S3</span><span>CloudFront</span><span>Route 53</span><span>ACM</span><span>CodeCommit</span><span>CodePipeline</span><span>CodeDeploy</span><span>Docker</span><span>PM2</span><span>Linux</span><span>Git</span></dd></div>
+                <div class="stack-row"><dt><span class="key">security</span>.async</dt><dd><span>Spring Security</span><span>JWT</span><span>OAuth2</span><span>Cognito</span><span>SSE</span><span>Job Queue</span><span>Scheduler</span><span>CompletableFuture</span></dd></div>
+                <div class="stack-row"><dt><span class="key">observability</span></dt><dd><span>CloudWatch</span><span>Scouter APM</span><span>Sentry</span><span>Winston</span><span>Logback</span></dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section id="experience" class="section experience">
         <div class="container">
-            <h2 class="section-title">경력 및 주요 프로젝트</h2>
+            <div class="section-grid" style="margin-bottom: 64px;">
+                <div class="section-label">
+                    <span class="num">03 /</span>
+                    <h2>경력 및 프로젝트</h2>
+                    <span class="route"><span class="method">GET</span>/experience</span>
+                </div>
+                <p class="statement reveal" style="margin: 0;">2021년부터 이어온 백엔드 경력입니다. 프로젝트 이름을 누르면 <em>상세 내용</em>이 열립니다.</p>
+            </div>
+
+            <div class="exp-list">
 
             <div class="experience-item">
-                <h3 class="company-name">(주) 엠플랜잇</h3>
-                <p class="job-title">백엔드 개발자 (선임) | 2026.03 ~ 현재</p>
+                <div class="exp-head">
+                    <span class="exp-period">2026.03 ~ 현재</span>
+                    <h3 class="company-name">(주) 엠플랜잇</h3>
+                    <p class="job-title">백엔드 개발자 (선임)</p>
+                </div>
                 <ul class="job-description">
                     <li>[AI 서비스 아키텍처] <b>Spring Boot, Node.js, NestJS</b>를 기반으로 생성형 AI를 활용한 배너·콘텐츠·챗봇·숏폼 제작 서비스의 백엔드와 API를 설계 및 개발함.</li>
                     <li>[멀티모달 AI 자동화] <b>Gemini, OpenAI, Claude, VEO, Gemini Omni</b>를 연동하여 광고 문구·이미지·배너·콘텐츠·스토리보드·숏폼 영상을 생성하는 파이프라인을 구축하고, 아이디어와 원본 소재가 실제 마케팅 결과물로 만들어지는 제작 과정을 자동화함.</li>
@@ -176,7 +171,7 @@
                     <li>[클라우드 자동화] <b>S3, CloudFront, ACM, Route 53</b>을 AWS SDK로 연동하여 랜딩페이지 배포, CDN 생성, SSL 인증서 및 DNS 설정 과정을 자동화함.</li>
                 </ul>
 
-                <h4 class="project-summary-title">주요 프로젝트</h4>
+                <h4 class="project-summary-title">Projects <span class="project-count"></span></h4>
 
                 <div class="accordion-item">
                     <button class="accordion-header" aria-expanded="false" data-target="mplanit-project-ai-tracker">
@@ -416,8 +411,11 @@
             </div>
 
             <div class="experience-item">
-                <h3 class="company-name">(주) 도로시</h3>
-                <p class="job-title">백엔드 개발자 (프로) | 2024.08 ~ 2026.03</p>
+                <div class="exp-head">
+                    <span class="exp-period">2024.08 ~ 2026.03</span>
+                    <h3 class="company-name">(주) 도로시</h3>
+                    <p class="job-title">백엔드 개발자 (프로)</p>
+                </div>
                 <ul class="job-description">
                     <li>[비즈니스/아키텍처] 복잡한 결제/주문 등 핵심 비즈니스 로직을 <b>Spring Boot 또는 Lambda</b> 환경에서 구현하고, <b>클린 아키텍처 원칙</b>을 적용하여 <b>코드의 유지보수성</b>을 확보함.</li>
                     <li>[데이터/성능] <b>PostgreSQL/MySQL</b> 데이터 모델링 및 <b>SQL 튜닝</b>을 수행하고, <b>Redis 캐싱 전략</b>을 도입하여 응답 속도를 <b>90% 이상 단축</b>함.</li>
@@ -426,7 +424,7 @@
                     <li>[운영/모니터링] <b>AWS CloudWatch</b>를 활용하여 핵심 지표 모니터링 대시보드 및 알람 시스템을 구축, 장애 발생 시 <b>평균 감지 시간(MTTD)을 단축</b>함.</li>
                 </ul>
 
-                <h4 class="project-summary-title">주요 프로젝트</h4>
+                <h4 class="project-summary-title">Projects <span class="project-count"></span></h4>
 
                 <div class="accordion-item">
                     <button class="accordion-header" aria-expanded="false" data-target="project0">
@@ -568,8 +566,11 @@
             </div>
 
             <div class="experience-item">
-                <h3 class="company-name">(주) 삼인시스템</h3>
-                <p class="job-title">백엔드 개발자 (선임) | 2021.03 ~ 2024.06</p>
+                <div class="exp-head">
+                    <span class="exp-period">2021.03 ~ 2024.06</span>
+                    <h3 class="company-name">(주) 삼인시스템</h3>
+                    <p class="job-title">백엔드 개발자 (선임)</p>
+                </div>
                 <ul class="job-description">
                     <li>[API 신뢰성] <b>Circuit Breaker, Retry 패턴</b> 등 내결함성(Fault Tolerance) 전략을 API 통신 모듈에 적용하여, 종속 서비스 장애에도 <b>핵심 서비스의 안정적인 응답</b>을 유지함.</li>
                     <li>[DB/ORM] <b>JPA</b>와 쿼리 최적화를 통해 DB 부하를 30% 감소시키고, <b>AWS RDS Multi-AZ</b> 구성을 통해 DB 고가용성 확보.</li>
@@ -578,7 +579,7 @@
                     <li>[협업/문서화] <b>Swagger/OpenAPI</b>를 도입하여 API 명세 자동화 환경을 구축하고, 프론트엔드 및 외부 협력팀과의 <b>API 명세 커뮤니케이션 오류를 최소화</b>함.</li>
                 </ul>
 
-                <h4 class="project-summary-title">주요 프로젝트</h4>
+                <h4 class="project-summary-title">Projects <span class="project-count"></span></h4>
 
                 <div class="accordion-item">
                     <button class="accordion-header" aria-expanded="false" data-target="project5">
@@ -754,22 +755,29 @@
                 </div>
 
             </div>
+            </div>
 
         </div>
     </section>
 
-    <section id="contact" class="contact section-padding bg-light">
+    <section id="contact" class="section contact">
         <div class="container">
-            <h2 class="section-title">연락처</h2>
-            <p>더 궁금한 점이 있으시다면 언제든지 연락 주세요!</p>
-            <p><i class="fas fa-envelope"></i> 이메일: hdo03072@gmail.com</p>
+            <div class="reveal">
+                <p class="contact-kicker"><span class="method">POST</span>/contact — 함께 만들 다음 서비스가 있다면 언제든 연락 주세요.</p>
+                <a href="mailto:hdo03072@gmail.com" class="mail-link">hdo03072@gmail.com <i class="fas fa-arrow-up-right"></i></a>
+                <div class="contact-links">
+                    <a href="https://github.com/hdo03072" target="_blank" rel="noopener">github.com/hdo03072</a>
+                    <a href="./resume.html">경력기술서</a>
+                </div>
+            </div>
         </div>
     </section>
 </main>
 
 <footer class="footer">
     <div class="container">
-        <p>&copy; 2025 hdo03072. All rights reserved.</p>
+        <p>&copy; <span id="year">2026</span> Hyunseung Lee</p>
+        <p>200 OK · <a href="#hero">back to top ↑</a></p>
     </div>
 </footer>
 </body>
