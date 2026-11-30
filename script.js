@@ -1,35 +1,29 @@
 /*
- * 재직 기간 (월 단위: 시작월 1일 ~ 종료월 말일). end가 null이면 재직 중(오늘까지).
- * 겹치는 달(도로시 → 엠플랜잇 2026.03)은 한 번만 세고, 2024.07 공백은 제외된다.
+ * 재직 기간 (월 단위, 시작월·종료월 포함). end가 null이면 재직 중(이번 달까지).
+ * 채용 사이트의 인증 경력과 같도록 회사별 개월 수를 그대로 더한다 (겹치는 달도 각각 셈).
  */
 const CAREER_PERIODS = [
-    ['2021-03', '2024-06'], // (주) 삼인시스템
+    ['2021-03', '2024-07'], // (주) 삼인시스템
     ['2024-08', '2026-03'], // (주) 도로시
     ['2026-03', null],      // (주) 엠플랜잇
 ];
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* 재직한 달을 모아(중복 제거) 개월 수를 센다. 이번 달은 오늘이 말일일 때만 꽉 찬 달로 친다. */
+/* 회사별 재직 개월 수(시작월·종료월 포함)를 더한다. */
 function careerMonths() {
     const today = new Date();
     const key = (y, m) => y * 12 + m;
     const thisMonth = key(today.getFullYear(), today.getMonth());
-    const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
-    const months = new Set();
 
-    CAREER_PERIODS.forEach(([start, end]) => {
+    return CAREER_PERIODS.reduce((sum, [start, end]) => {
         const [sy, sm] = start.split('-').map(Number);
-        const from = key(sy, sm - 1);
         let to = thisMonth;
         if (end) {
             const [ey, em] = end.split('-').map(Number);
             to = Math.min(key(ey, em - 1), thisMonth);
         }
-        for (let k = from; k <= to; k++) months.add(k);
-    });
-
-    if (today.getDate() < lastDay) months.delete(thisMonth);
-    return months.size;
+        return sum + Math.max(0, to - key(sy, sm - 1) + 1);
+    }, 0);
 }
 
 function initTheme() {
