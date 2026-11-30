@@ -17,30 +17,32 @@
     <link rel="icon" type="image/png" href="./favicon.png">
     <style>
         :root {
-            --paper: #f2f0ea;
-            --sheet: #fbfaf7;
-            --sheet-2: #f2f0ea;
-            --ink: #151514;
-            --ink-2: #3a3936;
-            --muted: #6b6963;
-            --line: rgba(21, 21, 20, 0.13);
-            --signal: #ff4f1a;
-            --signal-ink: #fff;
+            --paper: #e8e9eb;
+            --sheet: #f7f7f8;
+            --sheet-2: #e8e9eb;
+            --ink: #1c1d1f;
+            --ink-2: #3d4045;
+            --muted: #686c73;
+            --line: rgba(28, 29, 31, 0.13);
+            --signal: #f7c600;
+            --signal-text: #7a5e00;
+            --signal-ink: #1c1d1f;
             --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
             --mono: 'JetBrains Mono', 'Pretendard Variable', Pretendard, ui-monospace, Consolas, monospace;
             --gutter: 150px;
             color-scheme: light;
         }
         [data-theme="dark"] {
-            --paper: #0e0e0d;
-            --sheet: #161615;
-            --sheet-2: #1d1d1b;
-            --ink: #ecebe5;
-            --ink-2: #c9c7c0;
-            --muted: #8d8b84;
-            --line: rgba(236, 235, 229, 0.12);
-            --signal: #ff6a33;
-            --signal-ink: #131312;
+            --paper: #161719;
+            --sheet: #1d1e21;
+            --sheet-2: #26282c;
+            --ink: #ececec;
+            --ink-2: #c4c6ca;
+            --muted: #8d9096;
+            --line: rgba(236, 236, 236, 0.12);
+            --signal: #f7c600;
+            --signal-text: #f7c600;
+            --signal-ink: #1d1e21;
             color-scheme: dark;
         }
 
@@ -81,8 +83,8 @@
             font-family: var(--mono);
             font-size: .8rem;
         }
-        .toolbar a:hover, .text-btn:hover { color: var(--signal); }
-        .toolbar .back::before { content: '← '; color: var(--signal); }
+        .toolbar a:hover, .text-btn:hover { color: var(--signal-text); }
+        .toolbar .back::before { content: '← '; color: var(--signal-text); }
         .toolbar-actions { display: flex; align-items: center; gap: 18px; }
         .text-btn { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
         .text-btn::before { content: '['; color: var(--muted); margin-right: 4px; }
@@ -121,7 +123,7 @@
             border-bottom: 2px solid var(--ink);
         }
         .doc-kicker { margin: 0 0 12px; font-family: var(--mono); font-size: .76rem; color: var(--muted); }
-        .doc-kicker .hl { color: var(--signal); }
+        .doc-kicker .hl { color: var(--signal-text); }
         .doc-head h1 {
             margin: 0;
             font-size: 2.6rem;
@@ -129,7 +131,7 @@
             letter-spacing: -0.05em;
             line-height: 1.1;
         }
-        .doc-head h1 .dot { color: var(--signal); }
+        .doc-head h1 .dot { color: var(--signal-text); }
         .doc-role { margin: 8px 0 0; font-size: 1.05rem; color: var(--ink-2); font-weight: 600; }
         .doc-contact {
             margin: 0;
@@ -142,7 +144,7 @@
             color: var(--ink-2);
         }
         .doc-contact span { color: var(--muted); margin-right: 8px; }
-        .doc-contact a:hover { color: var(--signal); }
+        .doc-contact a:hover { color: var(--signal-text); }
 
         .summary-bar {
             display: grid;
@@ -162,7 +164,7 @@
             padding: 40px 0 8px;
         }
         .doc-section > header { position: relative; }
-        .doc-section .num { display: block; font-family: var(--mono); font-size: .72rem; color: var(--signal); }
+        .doc-section .num { display: block; font-family: var(--mono); font-size: .72rem; color: var(--signal-text); }
         .doc-section h2 { margin: 4px 0 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
         .doc-section h2 small { display: block; margin-top: 2px; font-family: var(--mono); font-size: .66rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
         .doc-section > .body { min-width: 0; }
@@ -190,7 +192,7 @@
             border-bottom: 1px solid var(--line);
             break-inside: avoid;
         }
-        .competency li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); font-size: .74rem; color: var(--signal); padding-top: 3px; }
+        .competency li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); font-size: .74rem; color: var(--signal-text); padding-top: 3px; }
         .competency h3 { margin: 0 0 2px; font-size: .98rem; font-weight: 700; }
         .competency p { margin: 0; color: var(--ink-2); font-size: .93rem; }
 
@@ -201,10 +203,10 @@
         .company h3 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; }
         .company h3 .role { margin-left: 10px; font-size: .88rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
         .period { font-family: var(--mono); font-size: .74rem; color: var(--muted); white-space: nowrap; }
-        .now { margin-left: 6px; padding: 0 6px; border: 1px solid var(--signal); color: var(--signal); font-size: .62rem; }
+        .now { margin-left: 6px; padding: 0 6px; border: 1px solid var(--signal); color: var(--signal-text); font-size: .62rem; }
         .bullets { margin: 0; padding: 0; list-style: none; }
         .bullets li { position: relative; padding: 3px 0 3px 16px; color: var(--ink-2); font-size: .93rem; }
-        .bullets li::before { content: '→'; position: absolute; left: 0; font-family: var(--mono); font-size: .8em; color: var(--signal); top: 5px; }
+        .bullets li::before { content: '→'; position: absolute; left: 0; font-family: var(--mono); font-size: .8em; color: var(--signal-text); top: 5px; }
 
         /* projects */
         .project-group + .project-group { margin-top: 26px; }
@@ -258,7 +260,7 @@
             :root, [data-theme="dark"] {
                 --paper: #fff; --sheet: #fff; --sheet-2: #f4f4f4;
                 --ink: #111; --ink-2: #333; --muted: #666;
-                --line: #d9d9d9; --signal: #e8430f; --signal-ink: #fff;
+                --line: #d9d9d9; --signal: #f2c200; --signal-text: #7a5e00; --signal-ink: #111;
                 color-scheme: light;
             }
             html, body { background: #fff; }
