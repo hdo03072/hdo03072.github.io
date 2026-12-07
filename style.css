@@ -324,6 +324,7 @@ img { display: block; max-width: 100%; }
 .statement-hint { margin: 14px 0 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
 .statement-hint::before { content: '// '; color: var(--signal-text); }
 .about-text { columns: 2; column-gap: 40px; color: var(--ink-2); }
+.side-project + .side-project { margin-top: 72px; padding-top: 56px; border-top: 1px solid var(--line); }
 .about-text p { margin: 0 0 16px; break-inside: avoid; }
 
 .principles { margin: 56px 0 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
