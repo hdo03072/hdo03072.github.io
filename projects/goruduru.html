@@ -1,58 +1,130 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>고루두루 · 교대 근무표 자동 편성 서비스 | 이현승</title>
     <meta name="description" content="교대근무를 운영하는 사업장에서 직원의 재직 기간, 휴가, 근무 규칙을 반영해 월간 근무표를 만들고 확정할 수 있습니다.">
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="./project.css">
+    <script src="../script.js" defer></script>
 </head>
 <body>
-    <main class="container project-detail">
-        <nav aria-label="포트폴리오"><a href="../index.html#side-project">← 개인 프로젝트</a></nav>
-        <header>
-            <p class="project-name">고루두루</p>
-            <h1>교대 근무표 자동 편성 서비스</h1>
-            <p>교대근무를 운영하는 사업장에서 직원의 재직 기간, 휴가, 근무 규칙을 반영해 월간 근무표를 만들고 확정할 수 있습니다.</p>
-        </header>
-        <section aria-label="사용 흐름" class="project-flow">
-            <article id="step-1">
-                <h2>월간 근무표 자동 편성</h2>
-                <p>직원별 배정 가능일과 교대 규칙을 바탕으로 전체 근무표를 계산합니다. 담당자는 결과를 검토하고 직접 수정한 뒤 확정할 수 있습니다.</p>
-                <div class="project-shots">
-                    <figure>
-                        <a href="./images/goruduru-roster.jpg"><img src="./images/goruduru-roster.jpg" alt="가상 직원 데이터로 채운 12월 확정 근무표" loading="lazy"></a>
-                        <figcaption>가상 직원 데이터로 채운 12월 확정 근무표</figcaption>
-                    </figure>
+<div class="progress" aria-hidden="true"></div>
+<header class="header">
+    <div class="container">
+        <a href="../index.html#hero" class="brand" aria-label="홈으로"><span class="prompt">~/</span>hyunseung.lee<span class="cursor" aria-hidden="true"></span></a>
+        <nav class="main-nav" aria-label="주요 메뉴">
+            <ul>
+                <li><a href="../index.html#about"><span class="num">01</span>about</a></li>
+                <li><a href="../index.html#skills"><span class="num">02</span>stack</a></li>
+                <li><a href="../index.html#experience"><span class="num">03</span>experience</a></li>
+                <li><a href="../index.html#side-project" class="active"><span class="num">04</span>side project</a></li>
+                <li><a href="../index.html#contact"><span class="num">05</span>contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="../resume.html" class="text-btn hide-sm">resume</a>
+            <button type="button" class="text-btn theme-toggle" aria-label="라이트/다크 테마 전환"><span class="label-dark">dark</span><span class="label-light">light</span></button>
+        </div>
+    </div>
+</header>
+
+<main class="project-detail">
+    <section id="hero" class="hero">
+        <div class="container section-grid">
+            <div class="section-label">
+                <span class="num">04 /</span>
+                <a class="project-back" href="../index.html#side-project"><i class="fas fa-arrow-left" aria-hidden="true"></i> 개인 프로젝트</a>
+                <span class="route"><span class="method">GET</span>/projects/goruduru</span>
+            </div>
+            <div class="hero-copy">
+                <h1 class="hero-title"><span class="mark">고루두루</span><span class="hl">.</span></h1>
+                <p class="hero-sub">교대 근무표 자동 편성 서비스</p>
+                <p class="hero-description">교대근무를 운영하는 사업장에서 직원의 재직 기간, 휴가, 근무 규칙을 반영해 월간 근무표를 만들고 확정할 수 있습니다.</p>
+                <div class="hero-cta">
+                    <a href="#walkthrough" class="btn btn-primary">화면과 사용 흐름 <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a href="https://goruduru.hs-toy.co.kr/" class="btn">서비스 열기 <i class="fas fa-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
-            </article>
-            <article id="step-2">
-                <h2>휴가·퇴사 반영</h2>
-                <p>확정 후 휴가나 퇴사가 생기면 영향받는 근무를 확인합니다. 다른 근무는 고정한 채 대체 인력을 추천하고, 담당자가 칸별로 선택합니다.</p>
-                <div class="project-shots">
-                    <figure>
-                        <a href="./images/goruduru-reassign.jpg"><img src="./images/goruduru-reassign.jpg" alt="병가로 비는 근무와 대체 인력 추천 미리보기" loading="lazy"></a>
-                        <figcaption>병가로 비는 근무와 대체 인력 추천 미리보기</figcaption>
-                    </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="walkthrough" class="section">
+        <div class="container section-grid">
+            <div class="section-label">
+                <h2>사용 흐름</h2>
+            </div>
+            <div class="project-flow">
+                <article class="side-project" id="step-1">
+                    <h3 class="statement">월간 근무표 자동 편성</h3>
+                    <p>직원별 배정 가능일과 교대 규칙을 바탕으로 전체 근무표를 계산합니다. 담당자는 결과를 검토하고 직접 수정한 뒤 확정할 수 있습니다.</p>
+                    <div class="project-shots">
+                        <figure>
+                            <a href="./images/goruduru-roster.jpg"><img src="./images/goruduru-roster.jpg" alt="가상 직원 데이터로 채운 12월 확정 근무표" loading="lazy"></a>
+                            <figcaption>가상 직원 데이터로 채운 12월 확정 근무표</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="side-project" id="step-2">
+                    <h3 class="statement">휴가·퇴사 반영</h3>
+                    <p>확정 후 휴가나 퇴사가 생기면 영향받는 근무를 확인합니다. 다른 근무는 고정한 채 대체 인력을 추천하고, 담당자가 칸별로 선택합니다.</p>
+                    <div class="project-shots">
+                        <figure>
+                            <a href="./images/goruduru-reassign.jpg"><img src="./images/goruduru-reassign.jpg" alt="병가로 비는 근무와 대체 인력 추천 미리보기" loading="lazy"></a>
+                            <figcaption>병가로 비는 근무와 대체 인력 추천 미리보기</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="side-project" id="step-3">
+                    <h3 class="statement">확정 후 변경 이력</h3>
+                    <p>최초 확정본과 현재 배정을 비교해 바뀐 칸을 표시합니다. 변경 이력에서 누가 언제 어느 근무의 배정이나 결근 상태를 수정했는지 확인합니다.</p>
+                    <div class="project-shots">
+                        <figure>
+                            <a href="./images/goruduru-history.jpg"><img src="./images/goruduru-history.jpg" alt="확정 후 배정이 변경된 근무와 변경 이력" loading="lazy"></a>
+                            <figcaption>확정 후 배정이 변경된 근무와 변경 이력</figcaption>
+                        </figure>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container section-grid">
+            <div class="section-label">
+                <h2>구현</h2>
+            </div>
+            <div class="project-copy">
+                <p>Java·Spring Boot·MySQL로 근무표와 변경 이력을 관리합니다. Timefold Solver로 배정을 계산하고, React·TypeScript로 검토 및 재배정 화면을 구현했습니다.</p>
+                <div class="contact-actions">
+                    <a href="../index.html#side-project" class="btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 개인 프로젝트 목록</a>
                 </div>
-            </article>
-            <article id="step-3">
-                <h2>확정 후 변경 이력</h2>
-                <p>최초 확정본과 현재 배정을 비교해 바뀐 칸을 표시합니다. 변경 이력에서 누가 언제 어느 근무의 배정이나 결근 상태를 수정했는지 확인합니다.</p>
-                <div class="project-shots">
-                    <figure>
-                        <a href="./images/goruduru-history.jpg"><img src="./images/goruduru-history.jpg" alt="확정 후 배정이 변경된 근무와 변경 이력" loading="lazy"></a>
-                        <figcaption>확정 후 배정이 변경된 근무와 변경 이력</figcaption>
-                    </figure>
-                </div>
-            </article>
-        </section>
-        <section class="project-implementation">
-            <h2>구현</h2>
-            <p>Java·Spring Boot·MySQL로 근무표와 변경 이력을 관리합니다. Timefold Solver로 배정을 계산하고, React·TypeScript로 검토 및 재배정 화면을 구현했습니다.</p>
-            <a class="btn" href="https://goruduru.hs-toy.co.kr/">서비스 열기 ↗</a>
-        </section>
-    </main>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; <span id="year">2026</span> Hyunseung Lee</p>
+        <p>200 OK · <a href="#hero">back to top ↑</a></p>
+    </div>
+</footer>
 </body>
 </html>

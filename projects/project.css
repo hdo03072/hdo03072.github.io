@@ -1,15 +1,26 @@
-.project-detail { max-width: 960px; padding-block: 48px 88px; }
-.project-detail nav a { color: inherit; text-underline-offset: 4px; }
-.project-detail header { padding-block: clamp(44px, 8vw, 88px) 36px; }
-.project-detail .project-name { color: var(--signal-text); font-weight: 700; margin: 0 0 8px; }
-.project-detail h1 { font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.15; margin: 0 0 20px; word-break: keep-all; }
-.project-detail h2 { font-size: clamp(1.25rem, 3vw, 1.85rem); margin: 0 0 12px; }
-.project-detail p { max-width: 65ch; line-height: 1.7; word-break: keep-all; }
-.project-flow article, .project-implementation { border-top: 1px solid var(--line); padding-block: 28px; }
-.project-detail figure { margin: 24px 0 0; }
-.project-detail figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
-.project-detail figcaption { margin-top: 8px; font-size: .9rem; }
-.project-implementation .btn { margin-top: 16px; }
-.project-shots { display: grid; gap: 16px; }
-.project-shots.paired { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.project-shots a { display: inline-block; }
+.project-detail .section-grid > * { min-width: 0; }
+.project-detail .project-back {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.project-detail .project-back:hover { color: var(--signal-text); }
+.project-detail .hero-copy { isolation: isolate; }
+.project-detail .hero-description { max-width: 60ch; }
+.project-detail .side-project .statement { margin-bottom: 12px; }
+.project-detail .side-project > p,
+.project-detail .project-copy > p { max-width: 65ch; margin: 0; color: var(--ink-2); }
+.project-shots { display: grid; gap: 20px; margin-top: 28px; }
+.project-shots.paired { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.project-shots figure { margin: 0; border: 1px solid var(--line); background: var(--paper-2); }
+.project-shots a { display: block; }
+.project-shots img { display: block; width: 100%; height: auto; }
+.project-shots figcaption {
+    border-top: 1px solid var(--line);
+    padding: 10px 14px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .78rem;
+}
