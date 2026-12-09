@@ -23,6 +23,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="./project.css">
     <script src="../script.js" defer></script>
+    <script src="./project-viewer.js" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -73,7 +74,7 @@
             <div class="project-flow">
                 <article class="side-project" id="step-1">
                     <h3 class="statement">월간 근무표 자동 편성</h3>
-                    <p>직원별 배정 가능일과 교대 규칙을 바탕으로 전체 근무표를 계산합니다. 담당자는 결과를 검토하고 직접 수정한 뒤 확정할 수 있습니다.</p>
+                    <p>직원, 교대 유형, 요일별 필요 인원을 등록하고 희망 휴무를 받습니다. Timefold Solver가 재직 기간과 휴가, 근무 규칙을 반영해 배정안을 계산합니다. 담당자는 결과와 규칙 위반을 검토하고 필요한 칸을 수정한 뒤 월간 근무표를 확정합니다.</p>
                     <div class="project-shots">
                         <figure>
                             <a href="./images/goruduru-roster.jpg"><img src="./images/goruduru-roster.jpg" alt="가상 직원 데이터로 채운 12월 확정 근무표" loading="lazy"></a>
@@ -83,7 +84,7 @@
                 </article>
                 <article class="side-project" id="step-2">
                     <h3 class="statement">휴가·퇴사 반영</h3>
-                    <p>확정 후 휴가나 퇴사가 생기면 영향받는 근무를 확인합니다. 다른 근무는 고정한 채 대체 인력을 추천하고, 담당자가 칸별로 선택합니다.</p>
+                    <p>확정 후 휴가나 퇴사가 생기면 영향을 받는 근무와 대체 인력을 적용 전에 확인할 수 있습니다. 미래 근무는 다른 칸을 고정한 상태에서 대체 인력을 추천합니다. 담당자는 추천을 바꾸거나 자리를 비워 둘 수 있고, 이미 지난 날짜는 결근으로 기록합니다.</p>
                     <div class="project-shots">
                         <figure>
                             <a href="./images/goruduru-reassign.jpg"><img src="./images/goruduru-reassign.jpg" alt="병가로 비는 근무와 대체 인력 추천 미리보기" loading="lazy"></a>
@@ -93,7 +94,7 @@
                 </article>
                 <article class="side-project" id="step-3">
                     <h3 class="statement">확정 후 변경 이력</h3>
-                    <p>최초 확정본과 현재 배정을 비교해 바뀐 칸을 표시합니다. 변경 이력에서 누가 언제 어느 근무의 배정이나 결근 상태를 수정했는지 확인합니다.</p>
+                    <p>확정 당시의 배정과 현재 배정을 비교해 바뀐 근무 칸을 표시합니다. 이력에서 변경 일시와 담당자, 변경 전후 직원과 결근 여부를 확인할 수 있습니다. 예시에서는 연차로 비는 주간 근무 한 칸을 다른 직원에게 배정한 기록을 보여줍니다.</p>
                     <div class="project-shots">
                         <figure>
                             <a href="./images/goruduru-history.jpg"><img src="./images/goruduru-history.jpg" alt="확정 후 배정이 변경된 근무와 변경 이력" loading="lazy"></a>
@@ -111,7 +112,7 @@
                 <h2>구현</h2>
             </div>
             <div class="project-copy">
-                <p>Java·Spring Boot·MySQL로 근무표와 변경 이력을 관리합니다. Timefold Solver로 배정을 계산하고, React·TypeScript로 검토 및 재배정 화면을 구현했습니다.</p>
+                <p>Java·Spring Boot·MySQL로 근무표, 최초 확정본, 칸별 변경 이력을 관리합니다. Timefold의 고정 배정 기능으로 확정된 다른 근무를 유지하면서 필요한 근무만 다시 계산하고, React·TypeScript 화면에서 관리자가 적용 전 결과를 검토하도록 했습니다.</p>
                 <div class="contact-actions">
                     <a href="../index.html#side-project" class="btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 개인 프로젝트 목록</a>
                 </div>

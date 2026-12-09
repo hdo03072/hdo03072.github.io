@@ -23,6 +23,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="./project.css">
     <script src="../script.js" defer></script>
+    <script src="./project-viewer.js" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -73,7 +74,7 @@
             <div class="project-flow">
                 <article class="side-project" id="step-1">
                     <h3 class="statement">템플릿 선택과 편집</h3>
-                    <p>표지, 사진, 예식 정보와 안내 문구를 입력하면서 완성 화면을 미리 봅니다.</p>
+                    <p>템플릿을 골라 시작하거나 빈 화면에 섹션을 추가할 수 있습니다. 표지 사진과 초대 문구, 예식 정보, 글꼴과 색상을 편집하고 공유하기 전에 모바일 화면에서 배치를 미리 확인합니다.</p>
                     <div class="project-shots">
                         <figure>
                             <a href="./images/our-day-templates.jpg"><img src="./images/our-day-templates.jpg" alt="공개 템플릿 선택 화면" loading="lazy"></a>
@@ -83,7 +84,7 @@
                 </article>
                 <article class="side-project" id="step-2">
                     <h3 class="statement">하객용 청첩장</h3>
-                    <p>공유 링크로 사진, 예식 일정과 장소를 확인합니다. 장소를 지도 앱으로 열고 참석 여부를 남길 수 있습니다.</p>
+                    <p>발행하면 하객에게 보낼 청첩장 주소가 만들어집니다. 하객은 링크나 카카오톡으로 들어와 예식 일정과 장소를 보고, 주소를 복사하거나 지도 앱에서 길을 찾을 수 있습니다.</p>
                     <div class="project-shots paired">
                         <figure>
                             <a href="./images/our-day-cover.jpg"><img src="./images/our-day-cover.jpg" alt="완성된 청첩장 표지 예시" loading="lazy"></a>
@@ -96,8 +97,8 @@
                     </div>
                 </article>
                 <article class="side-project" id="step-3">
-                    <h3 class="statement">응답과 운영 관리</h3>
-                    <p>발행한 청첩장의 참석 응답과 방명록을 관리하고, 운영 화면에서 템플릿과 조회 현황을 확인합니다.</p>
+                    <h3 class="statement">참석 응답과 운영 관리</h3>
+                    <p>하객은 참석 여부, 동행 인원, 식사 여부를 남길 수 있고 방명록에 축하 메시지를 적을 수 있습니다. 청첩장 작성자는 응답과 조회 현황을 확인하고, 운영자는 별도 관리자 화면에서 템플릿을 관리합니다.</p>
                     <div class="project-shots">
                         <figure>
                             <a href="./images/our-day-rsvp.jpg"><img src="./images/our-day-rsvp.jpg" alt="하객 참석 응답 양식" loading="lazy"></a>
@@ -115,7 +116,7 @@
                 <h2>구현</h2>
             </div>
             <div class="project-copy">
-                <p>Spring Boot·MyBatis·MySQL로 발행과 하객 응답 API를 개발하고, React·TypeScript로 청첩장 편집과 실시간 미리보기를 구현했습니다.</p>
+                <p>Spring Boot·MyBatis·MySQL로 청첩장 발행, 하객 응답, 방명록 API를 개발했습니다. React·TypeScript로 섹션별 편집과 실시간 미리보기를 구현하고, 발행한 청첩장은 공유 주소를 통해 하객용 화면으로 제공했습니다.</p>
                 <div class="contact-actions">
                     <a href="../index.html#side-project" class="btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 개인 프로젝트 목록</a>
                 </div>

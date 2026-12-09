@@ -23,6 +23,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="./project.css">
     <script src="../script.js" defer></script>
+    <script src="./project-viewer.js" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -73,7 +74,7 @@
             <div class="project-flow">
                 <article class="side-project" id="step-1">
                     <h3 class="statement">DDL에서 관계 읽기</h3>
-                    <p>CREATE TABLE 문을 입력하면 테이블과 컬럼, 기본 키와 외래 키 관계를 다이어그램으로 표시합니다.</p>
+                    <p>MySQL, MariaDB, PostgreSQL, Oracle 중 원본 문법을 선택하고 CREATE TABLE 문을 입력합니다. 파서는 테이블과 컬럼, PK·FK를 읽어 캔버스에 그립니다. 주문 예제의 orders.customer_id가 customers.id를 참조하는 관계를 SQL과 ERD에서 함께 확인할 수 있습니다.</p>
                     <div class="project-shots paired">
                         <figure>
                             <a href="./images/erd-base-sql.jpg"><img src="./images/erd-base-sql.jpg" alt="고객과 주문 테이블을 정의한 SQL 예시" loading="lazy"></a>
@@ -87,11 +88,23 @@
                 </article>
                 <article class="side-project" id="step-2">
                     <h3 class="statement">ERD에서 스키마 편집</h3>
-                    <p>캔버스에서 테이블과 컬럼을 수정합니다. 변경된 스키마를 MySQL, MariaDB, PostgreSQL, Oracle 문법으로 내보낼 수 있습니다.</p>
+                    <p>캔버스에서 테이블을 선택하면 오른쪽 속성 패널이 열립니다. 여기서 컬럼명, 타입, NULL 허용 여부, 외래 키 대상 등을 수정하면 DDL이 갱신됩니다. 같은 스키마를 다른 DB 문법으로 내보내거나 다이어그램을 이미지로 공유할 수 있습니다.</p>
+                    <div class="project-shots">
+                        <figure>
+                            <a href="./images/erd-base-edit.jpg"><img src="./images/erd-base-edit.jpg" alt="주문 테이블의 외래 키를 선택한 ERD 편집 화면" loading="lazy"></a>
+                            <figcaption>주문 테이블의 외래 키를 선택한 ERD 편집 화면</figcaption>
+                        </figure>
+                    </div>
                 </article>
                 <article class="side-project" id="step-3">
                     <h3 class="statement">워크스페이스 협업</h3>
-                    <p>워크스페이스에 멤버를 초대해 프로젝트를 함께 편집합니다. 저장 버전을 비교해 다른 사람이 저장한 변경을 덮어쓰는 일을 막습니다.</p>
+                    <p>팀 워크스페이스에 가입한 사용자를 이메일로 추가하고 프로젝트를 공유합니다. 멤버 추가와 내보내기는 관리자가 할 수 있고, 역할 변경은 소유자가 담당합니다. 서버는 저장할 때 문서 버전을 비교해 뒤늦게 저장한 변경이 기존 작업을 덮어쓰는 일을 막습니다.</p>
+                    <div class="project-shots">
+                        <figure>
+                            <a href="./images/erd-base-members.jpg"><img src="./images/erd-base-members.jpg" alt="가상 팀의 역할과 멤버 추가 화면" loading="lazy"></a>
+                            <figcaption>가상 팀의 역할과 멤버 추가 화면</figcaption>
+                        </figure>
+                    </div>
                 </article>
             </div>
         </div>
@@ -103,7 +116,7 @@
                 <h2>구현</h2>
             </div>
             <div class="project-copy">
-                <p>Node.js 기본 HTTP 서버와 MySQL을 사용했습니다. React·Vite로 DDL 편집기와 ERD 캔버스를 구현하고, SSE로 워크스페이스 알림을 전달합니다.</p>
+                <p>Node.js HTTP API와 MySQL로 워크스페이스, 프로젝트, 저장 버전을 관리합니다. DB별 DDL을 공통 스키마로 파싱하고, 그 구조에서 선택한 DB 문법의 DDL을 생성합니다. React·Vite로 편집기와 캔버스를 만들고, 멤버 추가나 프로젝트 삭제 알림은 SSE로 전달합니다.</p>
                 <div class="contact-actions">
                     <a href="../index.html#side-project" class="btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 개인 프로젝트 목록</a>
                 </div>

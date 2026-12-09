@@ -24,3 +24,34 @@
     font-family: var(--mono);
     font-size: .78rem;
 }
+
+.project-shots a { cursor: zoom-in; }
+.project-shots a:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 3px; }
+.project-shots .image-unavailable a { padding: 12px 14px; }
+.project-shots .image-unavailable a::after { content: '이미지 미리보기를 불러오지 못했습니다.'; color: var(--muted); font-size: .85rem; }
+body:has(.project-viewer[open]) { overflow: hidden; }
+.project-viewer {
+    width: min(1120px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+}
+.project-viewer[open] { display: flex; flex-direction: column; }
+.project-viewer::backdrop { background: rgba(0, 0, 0, .8); }
+.project-viewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+}
+.project-viewer-bar p { margin: 0; font-family: var(--mono); font-size: .8rem; }
+.project-viewer-bar button { flex: none; }
+.project-viewer img { width: 100%; min-height: 0; max-height: calc(100dvh - 110px); object-fit: contain; background: var(--paper); }
+.project-viewer [hidden] { display: none; }
+.project-image-error { margin: 24px; }
