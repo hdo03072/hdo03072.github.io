@@ -178,7 +178,7 @@
                     <li>[생성형 AI 서비스] Banner Fit·Lite(광고 배너), Reels Studio(숏폼 영상), 삽입형 AI 챗봇, Content Engine의 백엔드를 <b>Node.js·NestJS</b>로 설계·개발하고, <b>Gemini·OpenAI·Claude·VEO·Kling AI</b>를 연동해 문구·이미지·영상 생성부터 합성·후처리까지의 파이프라인을 구축함.</li>
                     <li>[AI 작업 안정화] 장시간 걸리는 이미지·영상 생성에 <b>MySQL 작업 큐·단계별 워커·재시도</b>를 적용하고 <b>SSE</b>로 진행 결과를 전달해, 생성 상태를 추적하고 실패에 대응할 수 있는 구조를 만듦.</li>
                     <li>[통합 운영 플랫폼] AI Lab에서 서비스별로 흩어진 <b>계정·조직·권한을 하나로 통합</b>하고, 모델별 토큰·비용 관리와 <b>ClickHouse</b> 기반 유입·매출·행동 분석 API를 개발함.</li>
-                    <li>[위키위키] <b>광고주별 상품·원고 관리와 접근 권한</b>, AI 초안 생성·검수, 공개 위키 게시와 유입·전환 집계 API를 개발함.</li>
+                    <li>[위키위키] <b>광고주별 상품·원고 관리와 접근 권한</b>, AI 초안 생성·검수, 공개 위키 게시를 구현하고 <b>GA4·GSC·GTM·네이버 서치어드바이저</b>를 연동함.</li>
                     <li>[Spring Boot 서비스] DDDA 멀티 모듈 백엔드, 쏙쏙컴퍼니 상품·상담 API 등 <b>Spring Boot·MyBatis</b> 서비스와 <b>Spring Security·JWT·OAuth2</b> 인증·권한 체계를 구현함.</li>
                     <li>[AWS 배포 자동화] 랜딩페이지 배포(<b>S3·CloudFront·ACM·Route 53</b>)를 AWS SDK로 자동화하고, <b>CodeCommit·CodePipeline·CodeDeploy</b> 기반 EC2 자동 배포를 구성함.</li>
                 </ul>
@@ -188,20 +188,29 @@
                 <div class="accordion-item">
                     <button class="accordion-header" aria-expanded="false" data-target="mplanit-project-wikiwiki">
                         <h3>위키위키(WikiWiki) 백엔드 개발</h3>
-                        <span class="tech-summary">기술: Java 17, Spring Boot 4, MyBatis, MySQL, Spring Security, OpenAI, AWS S3·CodePipeline·CloudFront, GA4·Search Console</span>
+                        <span class="tech-summary">기술: Java 17, Spring Boot 4, MyBatis, MySQL, Spring Security, OpenAI, AWS S3·CodePipeline·CloudFront, GA4·GSC·GTM·네이버 서치어드바이저</span>
                         <span class="icon fas fa-chevron-down"></span>
                     </button>
                     <div class="accordion-content" id="mplanit-project-wikiwiki">
                         <h4>프로젝트 기간</h4>
                         <p>2026.12 ~ 현재</p>
                         <h4>프로젝트 개요</h4>
-                        <p>광고주별 상품 가이드를 작성·검수하고 브랜드별 위키로 발행하는 GEO 운영 플랫폼. 공개 가이드 방문부터 광고주 공식 사이트 도착과 상담·구매까지의 흐름을 집계함.</p>
-                        <h4>주요 개발 내용</h4>
+                        <p>광고주별 상품 가이드를 작성·검수하고 브랜드별 위키로 발행하는 GEO 운영 플랫폼. 상품 근거를 등록하는 단계부터 공개 가이드가 검색과 생성형 AI를 통해 유입되고 공식 사이트 방문·상담·구매로 이어지는 흐름을 파악하는 단계까지 백엔드를 개발함.</p>
+                        <h4>원고 제작과 광고주별 운영</h4>
                         <ul>
-                            <li><b>광고주별 운영 권한</b> · 관리자와 일반 사용자 권한을 구분하고, 일반 사용자의 상품·원고·통계 접근 범위를 담당 광고주로 제한함.</li>
-                            <li><b>상품 근거 기반 AI 초안</b> · 상품 정보와 근거 자료를 바탕으로 OpenAI로 초안을 생성하고, 초안 미리보기와 원고 저장을 분리해 검토 후 확정할 수 있도록 구현함.</li>
-                            <li><b>브랜드별 공개 위키</b> · 광고주별 로고·색상과 상담 링크를 적용한 정적 사이트를 S3·CodePipeline으로 배포하고, CloudFront KeyValueStore에 공개 서브도메인과 게시 상태를 동기화함.</li>
-                            <li><b>유입·전환 집계</b> · 공개 가이드 방문과 공식 사이트 도착을 집계하고, GA4·Search Console 데이터를 동기화해 트래픽과 검색 성과를 조회하는 API를 개발함.</li>
+                            <li><b>광고주별 데이터 접근</b> · 상품·카테고리·원고를 광고주에 귀속시키고 일반 사용자의 데이터 접근을 담당 광고주로 제한함. 원고 상세뿐 아니라 대시보드 집계에도 광고주 범위를 적용함.</li>
+                            <li><b>상품 근거 기반 AI 초안</b> · 상품 사실과 참고 자료, 키워드를 바탕으로 OpenAI로 초안을 생성함. 초안 미리보기와 원고 저장을 분리해 운영자가 내용을 검토한 뒤 저장하도록 구현함.</li>
+                        </ul>
+                        <h4>공개 위키 배포와 검색 연동</h4>
+                        <ul>
+                            <li><b>브랜드별 배포</b> · 광고주별 로고·색상·상품 이미지·상담 링크를 반영한 정적 사이트를 생성하고 S3·CodePipeline으로 배포함. CloudFront KeyValueStore에 서브도메인과 게시 상태를 동기화해 공개 주소와 게시 중지를 관리함.</li>
+                            <li><b>Google Search Console(GSC)·네이버 서치어드바이저</b> · 광고주별 사이트 소유 확인 메타 태그를 정적 HTML에 자동 삽입함. GSC API에서 검색 노출·클릭 데이터를 가져와 검색 성과를 조회할 수 있도록 구현함.</li>
+                        </ul>
+                        <h4>유입과 전환 측정</h4>
+                        <ul>
+                            <li><b>GA4·Google Tag Manager(GTM)</b> · GA4 Data API로 광고주별 트래픽을 동기화하고, GTM 태그·트리거와 추적 스크립트로 방문·가이드 클릭·전환 이벤트를 수집함.</li>
+                            <li><b>AI 유입원과 공식 사이트 도착</b> · UTM·리퍼러로 AI 유입원을 분류하고, 가이드에서 생성한 클릭 ID를 광고주 사이트 방문과 연결함. 도착 페이지 유형이 누락된 경우에도 실제 방문 URL의 클릭 ID, 등록된 광고주 도메인, 클릭 유효 기간을 대조해 도착 여부를 집계함.</li>
+                            <li><b>운영 대시보드</b> · 광고주별 월간 퍼널과 가이드별 유입 경로에서 방문·공식 사이트 도착·상담·구매 데이터를 조회할 수 있도록 집계 API를 개발함.</li>
                         </ul>
                     </div>
                 </div>
