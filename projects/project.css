@@ -1,0 +1,15 @@
+.project-detail { max-width: 960px; padding-block: 48px 88px; }
+.project-detail nav a { color: inherit; text-underline-offset: 4px; }
+.project-detail header { padding-block: clamp(44px, 8vw, 88px) 36px; }
+.project-detail .project-name { color: var(--signal-text); font-weight: 700; margin: 0 0 8px; }
+.project-detail h1 { font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.15; margin: 0 0 20px; word-break: keep-all; }
+.project-detail h2 { font-size: clamp(1.25rem, 3vw, 1.85rem); margin: 0 0 12px; }
+.project-detail p { max-width: 65ch; line-height: 1.7; word-break: keep-all; }
+.project-flow article, .project-implementation { border-top: 1px solid var(--line); padding-block: 28px; }
+.project-detail figure { margin: 24px 0 0; }
+.project-detail figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.project-detail figcaption { margin-top: 8px; font-size: .9rem; }
+.project-implementation .btn { margin-top: 16px; }
+.project-shots { display: grid; gap: 16px; }
+.project-shots.paired { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.project-shots a { display: inline-block; }

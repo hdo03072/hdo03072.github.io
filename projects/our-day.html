@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our Day · 모바일 청첩장 제작 서비스 | 이현승</title>
+    <meta name="description" content="템플릿을 고르고 예식 정보와 사진을 입력하면 모바일 청첩장이 완성됩니다. 발행한 청첩장을 링크로 공유하고, 하객의 참석 여부와 방명록을 확인할 수 있습니다.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./project.css">
+</head>
+<body>
+    <main class="container project-detail">
+        <nav aria-label="포트폴리오"><a href="../index.html#side-project">← 개인 프로젝트</a></nav>
+        <header>
+            <p class="project-name">Our Day</p>
+            <h1>모바일 청첩장 제작 서비스</h1>
+            <p>템플릿을 고르고 예식 정보와 사진을 입력하면 모바일 청첩장이 완성됩니다. 발행한 청첩장을 링크로 공유하고, 하객의 참석 여부와 방명록을 확인할 수 있습니다.</p>
+        </header>
+        <section aria-label="사용 흐름" class="project-flow">
+            <article id="step-1">
+                <h2>템플릿 선택과 편집</h2>
+                <p>표지, 사진, 예식 정보와 안내 문구를 입력하면서 완성 화면을 미리 봅니다.</p>
+                <div class="project-shots">
+                    <figure>
+                        <a href="./images/our-day-templates.jpg"><img src="./images/our-day-templates.jpg" alt="공개 템플릿 선택 화면" loading="lazy"></a>
+                        <figcaption>공개 템플릿 선택 화면</figcaption>
+                    </figure>
+                </div>
+            </article>
+            <article id="step-2">
+                <h2>하객용 청첩장</h2>
+                <p>공유 링크로 사진, 예식 일정과 장소를 확인합니다. 장소를 지도 앱으로 열고 참석 여부를 남길 수 있습니다.</p>
+                <div class="project-shots paired">
+                    <figure>
+                        <a href="./images/our-day-cover.jpg"><img src="./images/our-day-cover.jpg" alt="완성된 청첩장 표지 예시" loading="lazy"></a>
+                        <figcaption>완성된 청첩장 표지 예시</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="./images/our-day-location.jpg"><img src="./images/our-day-location.jpg" alt="예식 장소와 지도 링크" loading="lazy"></a>
+                        <figcaption>예식 장소와 지도 링크</figcaption>
+                    </figure>
+                </div>
+            </article>
+            <article id="step-3">
+                <h2>응답과 운영 관리</h2>
+                <p>발행한 청첩장의 참석 응답과 방명록을 관리하고, 운영 화면에서 템플릿과 조회 현황을 확인합니다.</p>
+                <div class="project-shots">
+                    <figure>
+                        <a href="./images/our-day-rsvp.jpg"><img src="./images/our-day-rsvp.jpg" alt="하객 참석 응답 양식" loading="lazy"></a>
+                        <figcaption>하객 참석 응답 양식</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+        <section class="project-implementation">
+            <h2>구현</h2>
+            <p>Spring Boot·MyBatis·MySQL로 발행과 하객 응답 API를 개발하고, React·TypeScript로 청첩장 편집과 실시간 미리보기를 구현했습니다.</p>
+            <a class="btn" href="https://ourday.hs-toy.co.kr/">서비스 열기 ↗</a>
+        </section>
+    </main>
+</body>
+</html>

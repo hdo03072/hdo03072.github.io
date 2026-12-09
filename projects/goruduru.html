@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>고루두루 · 교대 근무표 자동 편성 서비스 | 이현승</title>
+    <meta name="description" content="교대근무를 운영하는 사업장에서 직원의 재직 기간, 휴가, 근무 규칙을 반영해 월간 근무표를 만들고 확정할 수 있습니다.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./project.css">
+</head>
+<body>
+    <main class="container project-detail">
+        <nav aria-label="포트폴리오"><a href="../index.html#side-project">← 개인 프로젝트</a></nav>
+        <header>
+            <p class="project-name">고루두루</p>
+            <h1>교대 근무표 자동 편성 서비스</h1>
+            <p>교대근무를 운영하는 사업장에서 직원의 재직 기간, 휴가, 근무 규칙을 반영해 월간 근무표를 만들고 확정할 수 있습니다.</p>
+        </header>
+        <section aria-label="사용 흐름" class="project-flow">
+            <article id="step-1">
+                <h2>월간 근무표 자동 편성</h2>
+                <p>직원별 배정 가능일과 교대 규칙을 바탕으로 전체 근무표를 계산합니다. 담당자는 결과를 검토하고 직접 수정한 뒤 확정할 수 있습니다.</p>
+                <div class="project-shots">
+                    <figure>
+                        <a href="./images/goruduru-roster.jpg"><img src="./images/goruduru-roster.jpg" alt="가상 직원 데이터로 채운 12월 확정 근무표" loading="lazy"></a>
+                        <figcaption>가상 직원 데이터로 채운 12월 확정 근무표</figcaption>
+                    </figure>
+                </div>
+            </article>
+            <article id="step-2">
+                <h2>휴가·퇴사 반영</h2>
+                <p>확정 후 휴가나 퇴사가 생기면 영향받는 근무를 확인합니다. 다른 근무는 고정한 채 대체 인력을 추천하고, 담당자가 칸별로 선택합니다.</p>
+                <div class="project-shots">
+                    <figure>
+                        <a href="./images/goruduru-reassign.jpg"><img src="./images/goruduru-reassign.jpg" alt="병가로 비는 근무와 대체 인력 추천 미리보기" loading="lazy"></a>
+                        <figcaption>병가로 비는 근무와 대체 인력 추천 미리보기</figcaption>
+                    </figure>
+                </div>
+            </article>
+            <article id="step-3">
+                <h2>확정 후 변경 이력</h2>
+                <p>최초 확정본과 현재 배정을 비교해 바뀐 칸을 표시합니다. 변경 이력에서 누가 언제 어느 근무의 배정이나 결근 상태를 수정했는지 확인합니다.</p>
+                <div class="project-shots">
+                    <figure>
+                        <a href="./images/goruduru-history.jpg"><img src="./images/goruduru-history.jpg" alt="확정 후 배정이 변경된 근무와 변경 이력" loading="lazy"></a>
+                        <figcaption>확정 후 배정이 변경된 근무와 변경 이력</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+        <section class="project-implementation">
+            <h2>구현</h2>
+            <p>Java·Spring Boot·MySQL로 근무표와 변경 이력을 관리합니다. Timefold Solver로 배정을 계산하고, React·TypeScript로 검토 및 재배정 화면을 구현했습니다.</p>
+            <a class="btn" href="https://goruduru.hs-toy.co.kr/">서비스 열기 ↗</a>
+        </section>
+    </main>
+</body>
+</html>
