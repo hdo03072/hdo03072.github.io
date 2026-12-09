@@ -57,9 +57,10 @@
             <div class="hero-copy">
                 <h1 class="hero-title"><span class="mark">고루두루</span><span class="hl">.</span></h1>
                 <p class="hero-sub">교대 근무표 자동 편성 서비스</p>
-                <p class="hero-description">교대근무를 운영하는 사업장에서 직원의 재직 기간, 휴가, 근무 규칙을 반영해 월간 근무표를 만들고 확정할 수 있습니다.</p>
+                <p class="hero-description">교대근무를 운영하는 사업장에서 월간 근무표를 편성하고, 확정 후 발생한 휴가나 퇴사까지 같은 화면에서 처리할 수 있습니다. 자동 편성 결과를 담당자가 검토하고, 확정 후 바뀐 배정은 근무 칸별로 추적합니다.</p>
                 <div class="hero-cta">
                     <a href="#walkthrough" class="btn btn-primary">화면과 사용 흐름 <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a href="#implementation" class="btn">구현 자세히 보기</a>
                     <a href="https://goruduru.hs-toy.co.kr/" class="btn">서비스 열기 <i class="fas fa-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
             </div>
@@ -106,13 +107,31 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="implementation">
         <div class="container section-grid">
             <div class="section-label">
                 <h2>구현</h2>
             </div>
-            <div class="project-copy">
-                <p>Java·Spring Boot·MySQL로 근무표, 최초 확정본, 칸별 변경 이력을 관리합니다. Timefold의 고정 배정 기능으로 확정된 다른 근무를 유지하면서 필요한 근무만 다시 계산하고, React·TypeScript 화면에서 관리자가 적용 전 결과를 검토하도록 했습니다.</p>
+            <div class="project-flow">
+                <article class="side-project project-copy">
+                    <h3 class="statement">필수 규칙과 선호 조건을 나눈 자동 편성</h3>
+                    <p>교대 유형과 요일별 필요 인원을 바탕으로 날짜별 근무 칸을 만들고, Timefold Solver가 각 칸에 배정할 직원을 탐색합니다. 재직 기간과 휴가를 배정 가능일에 반영하고, 하루 중복 근무와 근무 사이 최소 휴식 같은 조건은 필수 규칙으로 평가합니다.</p>
+                    <p>희망 휴무 반영, 개인별 목표 근무 횟수, 야간과 주말 배정의 쏠림은 선호 조건으로 점수화합니다. 담당자는 결과 화면에서 규칙 위반과 선호 반영 상태를 확인하고, 배정을 직접 수정한 뒤 확정할 수 있습니다.</p>
+                </article>
+                <article class="side-project project-copy">
+                    <h3 class="statement">확정 근무표에서 필요한 칸만 재계산</h3>
+                    <p>휴가나 퇴사로 이미 확정한 근무표가 바뀌면, 담당자가 미리보기에서 영향을 받는 날짜와 대체 인력을 확인합니다. 다른 칸은 Timefold의 <code>@PlanningPin</code>으로 고정하고, 비는 칸만 다시 계산합니다. 대체 인력의 이번 달 근무 횟수와 추가 배정도 함께 보여줍니다.</p>
+                    <p>담당자는 칸마다 추천을 바꾸거나 인원 부족으로 남길 수 있습니다. 지난 확정 근무는 기존 배정을 유지한 채 결근으로 기록합니다. 검토 중인 근무표의 해당 배정은 비우고, 요청을 받는 중인 근무표는 다음 자동 편성에서 새 재직·휴가 정보를 반영합니다.</p>
+                </article>
+                <article class="side-project project-copy">
+                    <h3 class="statement">확정본과 변경 이력을 따로 보관</h3>
+                    <p>확정할 때 각 근무 칸의 배정자를 스냅샷으로 저장합니다. 이후 담당자가 배정을 직접 수정하거나 휴가·퇴사로 대체 인력을 넣으면 변경 전후 직원, 수정한 사람, 시간, 결근 여부가 이력에 남습니다.</p>
+                    <p>예를 들어 12월 11일 주간 근무가 연차로 변경되면 근무표에는 바뀐 칸이 표시되고, 변경 이력에는 기존 배정자와 대체 인력이 함께 표시됩니다. 휴가·퇴사 기록, 근무표 수정, 이력 저장은 하나의 트랜잭션으로 처리합니다.</p>
+                </article>
+                <article class="side-project project-copy">
+                    <h3 class="statement">구현과 검증</h3>
+                    <p>Java·Spring Boot·MySQL로 직원, 근무표, 변경 이력을 관리하고 Flyway로 스키마를 버전 관리합니다. React·TypeScript로 검토, 직접 수정, 휴가·퇴사 미리보기 화면을 구현했습니다. 테스트에서는 확정 후 수동 수정, 휴가·퇴사 적용, 대체 후보 검사와 솔버의 필수 규칙 일치를 확인합니다.</p>
+                </article>
                 <div class="contact-actions">
                     <a href="../index.html#side-project" class="btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 개인 프로젝트 목록</a>
                 </div>

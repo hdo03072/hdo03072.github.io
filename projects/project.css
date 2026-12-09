@@ -55,3 +55,4 @@ body:has(.project-viewer[open]) { overflow: hidden; }
 .project-viewer img { width: 100%; min-height: 0; max-height: calc(100dvh - 110px); object-fit: contain; background: var(--paper); }
 .project-viewer [hidden] { display: none; }
 .project-image-error { margin: 24px; }
+.project-detail .project-copy > p + p { margin-top: 12px; }
