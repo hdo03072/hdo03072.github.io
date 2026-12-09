@@ -178,37 +178,31 @@
                     <li>[생성형 AI 서비스] Banner Fit·Lite(광고 배너), Reels Studio(숏폼 영상), 삽입형 AI 챗봇, Content Engine의 백엔드를 <b>Node.js·NestJS</b>로 설계·개발하고, <b>Gemini·OpenAI·Claude·VEO·Kling AI</b>를 연동해 문구·이미지·영상 생성부터 합성·후처리까지의 파이프라인을 구축함.</li>
                     <li>[AI 작업 안정화] 장시간 걸리는 이미지·영상 생성에 <b>MySQL 작업 큐·단계별 워커·재시도</b>를 적용하고 <b>SSE</b>로 진행 결과를 전달해, 생성 상태를 추적하고 실패에 대응할 수 있는 구조를 만듦.</li>
                     <li>[통합 운영 플랫폼] AI Lab에서 서비스별로 흩어진 <b>계정·조직·권한을 하나로 통합</b>하고, 모델별 토큰·비용 관리와 <b>ClickHouse</b> 기반 유입·매출·행동 분석 API를 개발함.</li>
-                    <li>[GEO·전환 분석] 위키(GEO) 플랫폼에서 <b>20여 종 AI 유입원 판별</b>, <b>GA4·GTM·Search Console</b> 연동 전환 퍼널 분석, AI 원고 생성·검수·배포 흐름을 구축함.</li>
+                    <li>[위키위키] <b>광고주별 상품·원고 관리와 접근 권한</b>, AI 초안 생성·검수, 공개 위키 게시와 유입·전환 집계 API를 개발함.</li>
                     <li>[Spring Boot 서비스] DDDA 멀티 모듈 백엔드, 쏙쏙컴퍼니 상품·상담 API 등 <b>Spring Boot·MyBatis</b> 서비스와 <b>Spring Security·JWT·OAuth2</b> 인증·권한 체계를 구현함.</li>
-                    <li>[AWS 배포 자동화] 랜딩페이지 배포(<b>S3·CloudFront·ACM·Route 53</b>)를 AWS SDK로 자동화하고, <b>CodeCommit·CodePipeline·CodeDeploy</b> 기반 EC2 자동 배포와 위키 정적 사이트 배포를 구성함.</li>
+                    <li>[AWS 배포 자동화] 랜딩페이지 배포(<b>S3·CloudFront·ACM·Route 53</b>)를 AWS SDK로 자동화하고, <b>CodeCommit·CodePipeline·CodeDeploy</b> 기반 EC2 자동 배포를 구성함.</li>
                 </ul>
 
                 <h4 class="project-summary-title">Projects <span class="project-count"></span></h4>
 
                 <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false" data-target="mplanit-project-ai-tracker">
-                        <h3>위키(GEO) 운영 플랫폼 백엔드 개발</h3>
-                        <span class="tech-summary">기술: Spring Boot 4, Java 17, MyBatis, MySQL, Spring Security, JWT, OpenAI, GA4·GTM·Search Console API, AWS S3·CodePipeline</span>
+                    <button class="accordion-header" aria-expanded="false" data-target="mplanit-project-wikiwiki">
+                        <h3>위키위키(WikiWiki) 백엔드 개발</h3>
+                        <span class="tech-summary">기술: Java 17, Spring Boot 4, MyBatis, MySQL, Spring Security, OpenAI, AWS S3·CodePipeline·CloudFront, GA4·Search Console</span>
                         <span class="icon fas fa-chevron-down"></span>
                     </button>
-                    <div class="accordion-content" id="mplanit-project-ai-tracker">
+                    <div class="accordion-content" id="mplanit-project-wikiwiki">
                         <h4>프로젝트 기간</h4>
-                        <p>2026.11 ~ 현재</p>
-                        <h4>프로젝트 팀 구성</h4>
-                        <p>기획 및 PM: 1명 | 프론트엔드: 1명 | 백엔드: 1명 (메인 개발 담당)</p>
-                        <h4>[1] 프로젝트 개요 및 목표</h4>
-                        <p>ChatGPT·Gemini·Perplexity 등 생성형 AI 검색이 참고할 수 있는 상품 위키(가이드) 콘텐츠를 제작·검수·배포하고, AI 서비스에서 위키를 거쳐 광고주 공식 페이지·상담·구매로 이어지는 유입과 전환을 추적·분석하는 GEO 운영 플랫폼 백엔드 개발.</p>
-                        <h4>[2] 주요 역할 및 기술 적용</h4>
+                        <p>2026.12 ~ 현재</p>
+                        <h4>프로젝트 개요</h4>
+                        <p>광고주별 상품 가이드를 작성·검수하고 브랜드별 위키로 발행하는 GEO 운영 플랫폼. 공개 가이드 방문부터 광고주 공식 사이트 도착과 상담·구매까지의 흐름을 집계함.</p>
+                        <h4>주요 개발 내용</h4>
                         <ul>
-                            <li><b>AI 유입 판별 및 수집</b>: UTM 파라미터와 Referrer 호스트를 기준으로 ChatGPT, Gemini, Claude, Perplexity 등 20여 종의 AI 유입원을 분류하는 판별기를 구현하고, 위키와 광고주 사이트에 삽입하는 추적 스크립트와 GTM(Google Tag Manager) 태그·트리거 구성으로 방문·가이드 클릭·상담·구매 전환 데이터를 수집함.</li>
-                            <li><b>전환 퍼널 집계 API</b>: 가이드 방문 → 공식 페이지 도착 → 상담 → 유효 상담 → 구매 단계의 월 요약, AI 유입원별 추이·비율, 문서별 유입 흐름, 서버 요청 로그 분석 등 대시보드용 집계 API를 설계함.</li>
-                            <li><b>외부 데이터 연동</b>: Google 서비스 계정 인증으로 GA4 Data API와 Search Console API를 연동하고, 스케줄러로 일별 트래픽·검색 성과를 최근 기간 재수집 방식으로 동기화함.</li>
-                            <li><b>AI 원고 생성·검수</b>: 키워드와 상품 사실(Fact) 정보를 근거로 OpenAI JSON Schema 응답을 이용해 위키 원고 초안을 생성하고, 근거 없는 내용을 검증하는 로직과 문장 단위 AI 교정 제안 기능을 구현함.</li>
-                            <li><b>위키 정적 사이트 빌드·배포</b>: 게시 대상 원고를 분류·스냅샷으로 저장한 뒤 정적 사이트 ZIP을 생성하여 S3에 업로드하고 CodePipeline을 실행하며, 배포 성공 시에만 원고 상태와 이력을 확정해 DB와 실제 공개 사이트의 불일치를 방지함.</li>
-                            <li><b>인증 및 보안</b>: Spring Security·JWT 기반 인증과 API별 역할 권한, 네이버웍스 OAuth 로그인(State 쿠키 검증, 기존 계정 매칭), AOP 기반 개인정보 필드 암·복호화와 원고 HTML Sanitizer를 적용함.</li>
+                            <li><b>광고주별 운영 권한</b> · 관리자와 일반 사용자 권한을 구분하고, 일반 사용자의 상품·원고·통계 접근 범위를 담당 광고주로 제한함.</li>
+                            <li><b>상품 근거 기반 AI 초안</b> · 상품 정보와 근거 자료를 바탕으로 OpenAI로 초안을 생성하고, 초안 미리보기와 원고 저장을 분리해 검토 후 확정할 수 있도록 구현함.</li>
+                            <li><b>브랜드별 공개 위키</b> · 광고주별 로고·색상과 상담 링크를 적용한 정적 사이트를 S3·CodePipeline으로 배포하고, CloudFront KeyValueStore에 공개 서브도메인과 게시 상태를 동기화함.</li>
+                            <li><b>유입·전환 집계</b> · 공개 가이드 방문과 공식 사이트 도착을 집계하고, GA4·Search Console 데이터를 동기화해 트래픽과 검색 성과를 조회하는 API를 개발함.</li>
                         </ul>
-                        <h4>[3] 결과 및 성과</h4>
-                        <p>위키 콘텐츠 제작부터 AI 검수, 정적 사이트 배포, AI 유입 및 전환 성과 분석까지를 하나의 백엔드로 연결하여, 생성형 AI 검색 노출(GEO)이 실제 상담·구매로 이어지는지를 데이터로 확인할 수 있는 운영 기반을 구축함.</p>
                     </div>
                 </div>
 
