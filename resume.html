@@ -365,7 +365,7 @@
                 <ul class="bullets">
                     <li>Node.js·NestJS로 광고 배너·숏폼 영상·AI 챗봇·콘텐츠 자동화 서비스의 백엔드를 설계·개발하고, Gemini·OpenAI·Claude·VEO 연동 생성 파이프라인과 작업 큐·재시도·SSE 기반 안정화 구조를 구축.</li>
                     <li>AI Lab에서 서비스별 계정·조직·권한을 통합하고 모델별 토큰·비용 관리, ClickHouse 기반 유입·매출·행동 분석 API를 개발.</li>
-                    <li>위키위키의 광고주별 데이터 접근 권한, 상품 근거 기반 AI 초안, 브랜드별 공개 위키 게시와 GA4·GSC·GTM·네이버 서치어드바이저 연동을 구현.</li>
+                    <li>위키위키의 광고주별 데이터 접근 권한, 상품 자료 기반 AI 초안, 브랜드별 공개 위키 배포, AI 유입부터 상담·구매까지의 전환 추적과 GA4·GSC·GTM·네이버 서치어드바이저 연동을 구현.</li>
                     <li>랜딩페이지 배포(S3·CloudFront·ACM·Route 53)를 AWS SDK로 자동화하고, CodeCommit·CodePipeline·CodeDeploy 기반 EC2 자동 배포를 구성.</li>
                 </ul>
             </article>
@@ -403,8 +403,8 @@
                 <h3 class="group-title">(주) 엠플랜잇 <span>10</span></h3>
                 <article class="project">
                     <div class="project-head"><h4>위키위키(WikiWiki) 백엔드 개발</h4><span class="period">2026.12 – 현재</span></div>
-                    <p class="tech">Java 17 / Spring Boot 4 / MyBatis / MySQL / Spring Security / OpenAI / AWS S3·CodePipeline·CloudFront / GA4·GSC·GTM·네이버 서치어드바이저</p>
-                    <p>광고주별 상품·원고·통계 접근 권한을 적용하고 상품 근거 기반 AI 초안 미리보기와 원고 저장을 분리. 브랜드별 정적 사이트 배포와 CloudFront 공개 주소·게시 상태 동기화, GSC·네이버 서치어드바이저 소유 확인 태그 자동 삽입을 구현. GA4 트래픽과 GSC 검색 성과를 동기화하고, GTM 이벤트와 클릭 ID 기반 공식 사이트 도착 데이터를 활용해 광고주별 유입·전환 퍼널을 집계.</p>
+                    <p class="tech">Java 17 / Spring Boot 4 / MyBatis / MySQL / Spring Security / JWT / OpenAI / AWS S3·CodePipeline·CloudFront KeyValueStore / GA4·GSC·GTM·네이버 서치어드바이저</p>
+                    <p>광고주별 상품·원고·통계 접근 권한을 적용하고, PDF·이미지·공식 페이지로 만든 AI 초안을 검토한 뒤 저장하도록 구현. 브랜드별 정적 사이트를 S3·CodePipeline으로 배포하며 중복 빌드를 막고, 배포 성공 후에만 게시 상태를 확정. CloudFront KeyValueStore로 공개 주소와 게시 중지를 관리. 20종의 AI 유입원을 분류하고 클릭 ID로 공식 사이트 도착·상담·구매를 연결해 광고주별 전환 퍼널을 집계하며, GA4 트래픽과 GSC 검색 성과를 동기화.</p>
                 </article>
                 <article class="project">
                     <div class="project-head"><h4>웹사이트 삽입형 AI 챗봇 및 위젯 개발</h4><span class="period">2026.08</span></div>
