@@ -184,7 +184,12 @@ function initExperienceMeta() {
     document.querySelectorAll('.experience-item').forEach(item => {
         const head = item.querySelector('.exp-head');
         const period = head?.querySelector('.exp-period');
-        const count = item.querySelectorAll('.accordion-item').length;
+        const projects = item.querySelectorAll('.accordion-item');
+        const count = projects.length;
+
+        // 최신 프로젝트가 위에 오므로 번호는 큰 수부터 01까지 내려간다
+        item.style.counterReset = `project ${count + 1}`;
+        projects.forEach(project => { project.style.counterIncrement = 'project -1'; });
 
         if (period && /현재/.test(period.textContent)) {
             const now = document.createElement('span');
