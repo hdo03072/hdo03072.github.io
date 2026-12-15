@@ -650,7 +650,11 @@ img { display: block; max-width: 100%; }
     font-size: .85rem;
     color: var(--ink-2);
 }
-.accordion-content .team span { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-right: 10px; }
+.accordion-content .team-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0; font-size: inherit; color: inherit; }
+.accordion-content .team-row + .team-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.accordion-content .team .label { flex: 0 0 32px; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.accordion-content .team .when { font-family: var(--mono); font-size: .74rem; color: var(--ink); white-space: nowrap; }
+.accordion-content .team .who { flex: 1 1 260px; }
 .accordion-item.open { background: linear-gradient(to right, var(--paper-2), transparent 70%); }
 
 /* experience head: now badge + counts */

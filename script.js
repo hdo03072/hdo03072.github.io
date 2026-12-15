@@ -136,6 +136,32 @@ function normalizePeriod(raw) {
     return from && to && from === to ? from : text.replace(/\s*~\s*/, ' – ');
 }
 
+/* 소제목 바로 아래에 이어지는 문단들. "1차: ..."처럼 차수별로 여러 줄일 수 있다 */
+function paragraphsAfter(h4) {
+    const list = [];
+    for (let el = h4.nextElementSibling; el && el.tagName === 'P'; el = el.nextElementSibling) list.push(el);
+    return list;
+}
+
+/* "1차: 내용" → { phase: '1차', text: '내용' } */
+function parsePhase(p) {
+    const m = p.textContent.trim().match(/^(\d+차)\s*:\s*([\s\S]+)$/);
+    return m ? { phase: m[1], text: m[2] } : { phase: '', text: p.textContent.trim() };
+}
+
+function teamRow(label, period, text) {
+    const row = document.createElement('p');
+    row.className = 'team-row';
+    [['label', label], ['when', period], ['who', text]].forEach(([name, value]) => {
+        if (!value) return;
+        const el = document.createElement('span');
+        el.className = name;
+        el.textContent = value;
+        row.appendChild(el);
+    });
+    return row;
+}
+
 /* 프로젝트 기간은 헤더 오른쪽으로, 팀 구성은 한 줄 메타로, 소제목 번호는 정리 */
 function initProjectMeta() {
     document.querySelectorAll('.accordion-item').forEach(item => {
@@ -143,26 +169,43 @@ function initProjectMeta() {
         const content = item.querySelector('.accordion-content');
         if (!header || !content) return;
 
+        let phases = [];
+
         content.querySelectorAll('h4').forEach(h4 => {
             const label = h4.textContent.trim();
-            const next = h4.nextElementSibling;
+            const lines = paragraphsAfter(h4);
 
-            if (label === '프로젝트 기간' && next) {
+            if (label === '프로젝트 기간' && lines.length) {
+                const periods = lines.map(parsePhase);
+                phases = periods.filter(p => p.phase).map(p => ({ phase: p.phase, period: normalizePeriod(p.text) }));
                 const period = document.createElement('span');
                 period.className = 'period';
-                period.textContent = normalizePeriod(next.textContent);
+                if (phases.length > 1) {
+                    const from = phases[0].period.split(' – ')[0];
+                    const to = phases[phases.length - 1].period.split(' – ').pop();
+                    period.textContent = `${from} – ${to} (${phases.map(p => parseInt(p.phase, 10)).join('·')}차)`;
+                } else {
+                    period.textContent = normalizePeriod(lines[0].textContent);
+                }
                 header.insertBefore(period, header.querySelector('.icon'));
                 h4.classList.add('meta-hidden');
-                next.classList.add('meta-hidden');
+                lines.forEach(p => p.classList.add('meta-hidden'));
                 return;
             }
 
-            if (label === '프로젝트 팀 구성' && next) {
-                const team = document.createElement('p');
-                team.className = 'team';
-                team.innerHTML = '<span>TEAM</span>';
-                team.append(next.textContent.trim());
-                next.replaceWith(team);
+            if (label === '프로젝트 팀 구성' && lines.length) {
+                const teams = lines.map(parsePhase);
+                const box = document.createElement('div');
+                box.className = 'team';
+                // 차수마다 팀이 다르면 "차수 · 기간 · 팀"을 한 줄에 묶고, 팀이 같으면 기간만 따로 보여준다
+                teams.forEach(({ phase, text }) => {
+                    box.appendChild(teamRow(phase || 'TEAM', phases.find(p => p.phase === phase)?.period, text));
+                });
+                if (!teams.some(t => t.phase) && phases.length > 1) {
+                    phases.forEach(p => box.appendChild(teamRow(p.phase, p.period)));
+                }
+                lines[0].before(box);
+                lines.forEach(p => p.remove());
                 h4.classList.add('meta-hidden');
                 return;
             }
